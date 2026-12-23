@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page3visual03",
   "position": {
-    "x": 336,
+    "x": 340,
     "y": 108,
     "z": 3000,
-    "width": 296,
+    "width": 220,
     "height": 104,
     "tabOrder": 3000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Rating after repairs"
+                  "Property": "Uptime status, what if"
                 }
               },
-              "queryRef": "Key measures.Rating after repairs",
-              "nativeQueryRef": "Rating after repairs"
+              "queryRef": "Key measures.Uptime status, what if",
+              "nativeQueryRef": "Uptime status, what if"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rating after these repairs'"
+                  "Value": "'Environment Agency status'"
                 }
               }
             }

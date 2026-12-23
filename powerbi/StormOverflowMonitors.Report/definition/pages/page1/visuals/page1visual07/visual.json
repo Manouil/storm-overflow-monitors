@@ -42,11 +42,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Downtime, Anglian only"
+                  "Property": "Published downtime, Anglian only"
                 }
               },
-              "queryRef": "Key measures.Downtime, Anglian only",
-              "nativeQueryRef": "Downtime, Anglian only",
+              "queryRef": "Key measures.Published downtime, Anglian only",
+              "nativeQueryRef": "Published downtime, Anglian only",
               "displayName": "Anglian Water"
             },
             {
@@ -57,11 +57,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Downtime, others only"
+                  "Property": "Published downtime, others only"
                 }
               },
-              "queryRef": "Key measures.Downtime, others only",
-              "nativeQueryRef": "Downtime, others only",
+              "queryRef": "Key measures.Published downtime, others only",
+              "nativeQueryRef": "Published downtime, others only",
               "displayName": "Other companies"
             }
           ]
@@ -76,11 +76,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Company downtime (latest)"
+                  "Property": "Published downtime"
                 }
               },
-              "queryRef": "Key measures.Company downtime (latest)",
-              "nativeQueryRef": "Company downtime (latest)",
+              "queryRef": "Key measures.Published downtime",
+              "nativeQueryRef": "Published downtime",
               "displayName": "Downtime"
             }
           ]
@@ -96,7 +96,7 @@
                     "Entity": "Key measures"
                   }
                 },
-                "Property": "Company downtime (latest)"
+                "Property": "Published downtime"
               }
             },
             "direction": "Ascending"
@@ -172,7 +172,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of 2025 that monitors were offline'"
+                  "Value": "'Share of 2025 offline, as reported to Ofwat (threshold: 3%)'"
                 }
               }
             }

@@ -28,7 +28,8 @@ table 'Downtime reason'
 		source =
 				let
 				    Source = LoadCsv("fact_reason.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"downtime_reason", type text}, {"sites_below_90", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"company", "downtime_reason", "sites_below_90"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"company", type text}, {"downtime_reason", type text}, {"sites_below_90", Int64.Type}}, "en-GB")
 				in
 				    Typed
 

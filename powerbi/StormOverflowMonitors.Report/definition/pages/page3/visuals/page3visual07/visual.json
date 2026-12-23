@@ -2,52 +2,32 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page3visual07",
   "position": {
-    "x": 840,
+    "x": 24,
     "y": 228,
     "z": 7000,
-    "width": 416,
+    "width": 760,
     "height": 468,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Repair plan"
+                      "Entity": "Repair"
                     }
                   },
-                  "Property": "Repairs made"
+                  "Property": "Rank"
                 }
               },
-              "queryRef": "Repair plan.Repairs made",
-              "nativeQueryRef": "Repairs made",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key measures"
-                    }
-                  },
-                  "Property": "Plan share"
-                }
-              },
-              "queryRef": "Key measures.Plan share",
-              "nativeQueryRef": "Plan share",
-              "displayName": "Overflows passing"
+              "queryRef": "Repair.Rank",
+              "nativeQueryRef": "Rank"
             },
             {
               "field": {
@@ -57,27 +37,71 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Plan amber limit"
+                  "Property": "In plan"
                 }
               },
-              "queryRef": "Key measures.Plan amber limit",
-              "nativeQueryRef": "Plan amber limit",
-              "displayName": "Amber from 95%"
+              "queryRef": "Key measures.In plan",
+              "nativeQueryRef": "In plan",
+              "displayName": "Included"
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Key measures"
+                      "Entity": "Site"
                     }
                   },
-                  "Property": "Plan green limit"
+                  "Property": "Site name"
                 }
               },
-              "queryRef": "Key measures.Plan green limit",
-              "nativeQueryRef": "Plan green limit",
-              "displayName": "Green above 97.5%"
+              "queryRef": "Site.Site name",
+              "nativeQueryRef": "Site name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site type"
+                    }
+                  },
+                  "Property": "Site type"
+                }
+              },
+              "queryRef": "Site type.Site type",
+              "nativeQueryRef": "Site type",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Repair"
+                    }
+                  },
+                  "Property": "Uptime 2025 %"
+                }
+              },
+              "queryRef": "Repair.Uptime 2025 %",
+              "nativeQueryRef": "Uptime 2025 %",
+              "displayName": "Uptime %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Repair"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Repair.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Reported status"
             }
           ]
         }
@@ -89,10 +113,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Repair plan"
+                    "Entity": "Repair"
                   }
                 },
-                "Property": "Repairs made"
+                "Property": "Rank"
               }
             },
             "direction": "Ascending"
@@ -101,64 +125,10 @@
       }
     },
     "objects": {
-      "categoryAxis": [
+      "total": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0.91D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
+            "totals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -183,7 +153,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What each extra repair achieves'"
+                  "Value": "'Monitors below 90% in 2025, longest offline first (2 being closed left out)'"
                 }
               }
             }

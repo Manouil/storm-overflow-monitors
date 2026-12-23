@@ -1,4 +1,4 @@
-/// What every possible number of repairs would achieve.
+/// What 2025 would have looked like with 0, 1, 2 or more monitors kept working.
 table 'Repair plan'
 	lineageTag: e36c0384-cec7-5fab-897e-b90cd191906d
 
@@ -9,36 +9,60 @@ table 'Repair plan'
 		summarizeBy: none
 		sourceColumn: repairs
 
-	column Share
+	column 'Share passing %'
 		dataType: double
 		isHidden
-		formatString: 0.0%
-		lineageTag: 142f2e57-abb7-58a2-9f0d-a43cbc456223
+		formatString: 0.0
+		lineageTag: d9586c4d-9661-589c-a95e-33a51888a814
 		summarizeBy: none
 		sourceColumn: share_passing
 
-	column 'Amber from'
-		dataType: double
+	column Status
+		dataType: string
 		isHidden
-		formatString: 0.0%
-		lineageTag: 3dee0648-c96e-58b5-b0a3-4eef81f237e5
+		lineageTag: 8cd027e6-b68a-54ad-9d6e-7c19c721a111
 		summarizeBy: none
-		sourceColumn: amber_from
+		sourceColumn: status
 
-	column 'Green above'
+	column 'Average uptime %'
 		dataType: double
 		isHidden
-		formatString: 0.0%
-		lineageTag: 05e8089d-7273-56c6-9778-91b46a63c206
+		formatString: 0.0
+		lineageTag: 87dd39c6-bc63-5992-b273-af0d78297cf6
 		summarizeBy: none
-		sourceColumn: green_above
+		sourceColumn: average_uptime
+
+	column 'Recorded spills'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 4b96079b-e0d0-5598-a22a-dbd95835dd78
+		summarizeBy: none
+		sourceColumn: recorded_spills
+
+	column 'Reported spills'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: ef1eae1f-2a56-55d1-ad3a-c1551d146f0e
+		summarizeBy: none
+		sourceColumn: reported_spills
+
+	column 'Payment change'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: e32d16d0-8615-58f2-b6bd-b7c62ea83a51
+		summarizeBy: none
+		sourceColumn: payment_change
 
 	partition 'Repair plan' = m
 		mode: import
 		source =
 				let
 				    Source = LoadCsv("fact_repair_plan.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"repairs", Int64.Type}, {"share_passing", type number}, {"amber_from", type number}, {"green_above", type number}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"repairs", "share_passing", "status", "average_uptime", "recorded_spills", "reported_spills", "payment_change"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"repairs", Int64.Type}, {"share_passing", type number}, {"status", type text}, {"average_uptime", type number}, {"recorded_spills", type number}, {"reported_spills", type number}, {"payment_change", type number}}, "en-GB")
 				in
 				    Typed
 

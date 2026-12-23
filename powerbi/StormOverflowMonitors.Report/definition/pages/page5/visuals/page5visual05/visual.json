@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Problems found in the data, and what we did",
+                    "value": "What to know about the data",
                     "textStyle": {
                       "fontSize": "14pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Site IDs changed in 2024. Old and new IDs were linked using the 2024 file.",
+                    "value": "Anglian Water resubmitted its 2025 return after Environment Agency checks. The revised figures of August 2026 are used.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -42,7 +42,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Two companies, and part of a third, gave 2023 uptime as 0 to 1. It was converted to 0 to 100.",
+                    "value": "Uptime for 2023 was counted from the day a monitor was installed, so 2023 is not compared with later years.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "131 Anglian sites had no uptime in 2023. They are left out, not filled in.",
+                    "value": "Hafren Dyfrdwy gives no site types, and Welsh Water gives few, so figures by type cover nine other companies.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Install years in the 2025 file are one year later than before. The 2024 values are used.",
+                    "value": "Companies choose the reasons. Anglian recorded no power failures before 2025, so part of that may be a change in recording.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -75,18 +75,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Anglian recorded no power failures before 2025, so reasons cannot be compared over time.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "The live feed can show a monitor as offline when the annual return says it was working. It is only used as a list to check.",
+                    "value": "Resolved and open are as stated in the return. They do not show what is working today.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"

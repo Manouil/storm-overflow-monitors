@@ -20,12 +20,11 @@ table 'Data check'
 		summarizeBy: none
 		sourceColumn: published_shown
 
-	column Tolerance
-		dataType: double
-		isHidden
-		lineageTag: ad2414c5-217a-51d9-b168-f47fe420bab6
+	column Result
+		dataType: string
+		lineageTag: aa03e77d-dab4-59d8-b8d2-242df6b77c24
 		summarizeBy: none
-		sourceColumn: tolerance
+		sourceColumn: result
 
 	column Source
 		dataType: string
@@ -33,20 +32,13 @@ table 'Data check'
 		summarizeBy: none
 		sourceColumn: source
 
-	column Matches
-		dataType: int64
-		isHidden
-		formatString: 0
-		lineageTag: ce16589e-c6e4-5eae-acef-41c9ae6b3181
-		summarizeBy: none
-		sourceColumn: matches
-
 	partition 'Data check' = m
 		mode: import
 		source =
 				let
 				    Source = LoadCsv("data_check.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"measure", type text}, {"ours_shown", type text}, {"published_shown", type text}, {"tolerance", type number}, {"source", type text}, {"matches", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"measure", "ours_shown", "published_shown", "result", "source"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"measure", type text}, {"ours_shown", type text}, {"published_shown", type text}, {"result", type text}, {"source", type text}}, "en-GB")
 				in
 				    Typed
 

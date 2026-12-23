@@ -5,7 +5,7 @@
     "x": 24,
     "y": 108,
     "z": 2000,
-    "width": 296,
+    "width": 300,
     "height": 104,
     "tabOrder": 2000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Repair count"
+                      "Entity": "Scenario"
                     }
                   },
-                  "Property": "Number of repairs"
+                  "Property": "Scenario"
                 }
               },
-              "queryRef": "Repair count.Number of repairs",
-              "nativeQueryRef": "Number of repairs"
+              "queryRef": "Scenario.Scenario",
+              "nativeQueryRef": "Scenario"
             }
           ]
         }
@@ -40,21 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Single'"
-                }
-              }
-            },
-            "numericStart": {
-              "expr": {
-                "Literal": {
-                  "Value": "46D"
-                }
-              }
-            },
-            "numericEnd": {
-              "expr": {
-                "Literal": {
-                  "Value": "46D"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -74,6 +60,19 @@
           }
         }
       ],
+      "selection": [
+        {
+          "properties": {
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
@@ -82,31 +81,36 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "r",
-                    "Entity": "Repair count",
+                    "Name": "s",
+                    "Entity": "Scenario",
                     "Type": 0
                   }
                 ],
                 "Where": [
                   {
                     "Condition": {
-                      "Comparison": {
-                        "ComparisonKind": 0,
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "r"
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "Scenario"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'46: amber (Environment Agency)'"
                               }
-                            },
-                            "Property": "Number of repairs"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "46L"
-                          }
-                        }
+                            }
+                          ]
+                        ]
                       }
                     }
                   }
@@ -131,7 +135,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How many monitors can we repair?'"
+                  "Value": "'Longest-offline monitors restored'"
                 }
               }
             }

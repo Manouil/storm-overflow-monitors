@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nearly a quarter of Anglian Water's reported spill figure is monitors being offline",
+                    "value": "3.70 of Anglian Water's 15.71 spills per overflow were added because monitors were offline",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ofwat counts an unmonitored overflow as spilling 100 times a year. Anglian fell from 2nd to 8th for uptime while every other company improved.",
+                    "value": "Ofwat counts an unmonitored overflow as spilling 100 times a year. Its payments ignore downtime above 97% uptime, so 0.70 of the 3.70 cost Anglian money in 2025-26.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"

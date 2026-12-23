@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Uptime: share of the year a monitor was working, as reported to the Environment Agency.",
+                    "value": "Uptime: share of the year a monitor was working.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -42,7 +42,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Downtime adjustment (Ofwat): 100 spills multiplied by the average share of the year not monitored.",
+                    "value": "Spills added for downtime (Ofwat): 100 x the average share of the year not monitored.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Overflows passing (Environment Agency, from 2026): overflows at 90% uptime or more, out of those with spill data. Red below 95%, green above 97.5%.",
+                    "value": "Payment (Ofwat): £1.35m x (target of 19.92, less recorded spills, less downtime below 97% uptime).",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -64,7 +64,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gain: spills removed from the adjustment, less the real spills a working monitor would record, using the average rate for the time it was offline.",
+                    "value": "Uptime status (Environment Agency, from 2026): overflows at 90% uptime or more, out of those with spill data. Red below 95%, green above 97.5%.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Rank: fall in the reported figure if the monitor had kept working, less the average number of spills it would have recorded.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"

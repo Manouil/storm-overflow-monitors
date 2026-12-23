@@ -28,7 +28,8 @@ table Prediction
 		source =
 				let
 				    Source = LoadCsv("fact_prediction.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"method", type text}, {"sites_checked", Int64.Type}, {"failures_found", type number}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"method", "sites_checked", "failures_found"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"method", type text}, {"sites_checked", Int64.Type}, {"failures_found", type number}}, "en-GB")
 				in
 				    Typed
 

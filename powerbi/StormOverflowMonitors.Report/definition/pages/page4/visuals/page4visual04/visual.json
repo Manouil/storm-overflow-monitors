@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page4visual04",
   "position": {
-    "x": 420,
+    "x": 648,
     "y": 108,
     "z": 4000,
-    "width": 182,
+    "width": 296,
     "height": 104,
     "tabOrder": 4000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Offline over 36.5 days"
+                  "Property": "Still open"
                 }
               },
-              "queryRef": "Key measures.Offline over 36.5 days",
-              "nativeQueryRef": "Offline over 36.5 days"
+              "queryRef": "Key measures.Still open",
+              "nativeQueryRef": "Still open"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Over 36.5 days'"
+                  "Value": "'Still open in the return'"
                 }
               }
             }

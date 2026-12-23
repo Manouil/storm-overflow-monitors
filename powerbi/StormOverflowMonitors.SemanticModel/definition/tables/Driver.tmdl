@@ -1,4 +1,4 @@
-/// Logistic regression results: how each factor changes the odds of failing.
+/// Logistic regression results: how each factor is linked to the odds of failing.
 table Driver
 	lineageTag: dec69574-e595-5442-9676-c0844fcbe38d
 
@@ -49,7 +49,8 @@ table Driver
 		source =
 				let
 				    Source = LoadCsv("fact_driver.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"factor", type text}, {"odds_ratio", type number}, {"low", type number}, {"high", type number}, {"p_value", type number}, {"year", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"factor", "odds_ratio", "low", "high", "p_value", "year"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"factor", type text}, {"odds_ratio", type number}, {"low", type number}, {"high", type number}, {"p_value", type number}, {"year", Int64.Type}}, "en-GB")
 				in
 				    Typed
 

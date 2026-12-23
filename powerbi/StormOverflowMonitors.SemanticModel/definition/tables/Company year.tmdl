@@ -1,4 +1,4 @@
-/// Industry comparison by company, year and site type, stored as sums.
+/// Downtime for every company, by type of site, from the site returns.
 table 'Company year'
 	lineageTag: a546b672-5da8-50c8-ac4b-7cebb4e2ab2f
 
@@ -35,33 +35,18 @@ table 'Company year'
 	column 'Downtime points'
 		dataType: double
 		isHidden
-		formatString: #,0.0
+		formatString: #,0
 		lineageTag: 159727b2-8d27-53de-8f13-246c8da8c7eb
 		summarizeBy: none
 		sourceColumn: downtime_points
-
-	column 'Sites below 90%'
-		dataType: int64
-		isHidden
-		formatString: #,0
-		lineageTag: 7cda75a0-2dba-58cf-b948-a4648558878e
-		summarizeBy: none
-		sourceColumn: sites_below_90
-
-	column 'Counted spills'
-		dataType: double
-		isHidden
-		formatString: #,0
-		lineageTag: 167edd6b-ce3d-543b-8e11-51ada54443bd
-		summarizeBy: none
-		sourceColumn: counted_spills
 
 	partition 'Company year' = m
 		mode: import
 		source =
 				let
 				    Source = LoadCsv("fact_company_year.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"year", Int64.Type}, {"company", type text}, {"site_type", type text}, {"sites", Int64.Type}, {"downtime_points", type number}, {"sites_below_90", Int64.Type}, {"counted_spills", type number}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"year", "company", "site_type", "sites", "downtime_points"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"year", Int64.Type}, {"company", type text}, {"site_type", type text}, {"sites", Int64.Type}, {"downtime_points", type number}}, "en-GB")
 				in
 				    Typed
 

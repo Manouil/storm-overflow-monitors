@@ -59,18 +59,17 @@
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Key measures"
+                      "Entity": "Data check"
                     }
                   },
-                  "Property": "Check result"
+                  "Property": "Result"
                 }
               },
-              "queryRef": "Key measures.Check result",
-              "nativeQueryRef": "Check result",
-              "displayName": "Result"
+              "queryRef": "Data check.Result",
+              "nativeQueryRef": "Result"
             },
             {
               "field": {

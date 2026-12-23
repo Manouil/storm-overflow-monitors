@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Spills added for offline monitors"
+                  "Property": "Spills added for downtime"
                 }
               },
-              "queryRef": "Key measures.Spills added for offline monitors",
-              "nativeQueryRef": "Spills added for offline monitors"
+              "queryRef": "Key measures.Spills added for downtime",
+              "nativeQueryRef": "Spills added for downtime"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Of which added for offline monitors'"
+                  "Value": "'Of which added for downtime'"
                 }
               }
             }

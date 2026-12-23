@@ -16,9 +16,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from monitors.pipeline import GOLD, build
+from monitors.pipeline import GOLD, build, stop_if_wrong
 
-FEATURES = ["downtime_before", "failed_before", "sewer_network", "pumping_station", "installed_2023_on", "installed_by_2019", "spills_before"]
+FEATURES = ["downtime_before", "failed_before", "sewer_network", "pumping_station", "recording_from_2023", "recording_by_2019", "spills_before"]
 
 
 def consecutive_years(db: duckdb.DuckDBPyConnection, year: int) -> pd.DataFrame:
@@ -28,7 +28,7 @@ def consecutive_years(db: duckdb.DuckDBPyConnection, year: int) -> pd.DataFrame:
         SELECT now.site_id, now.uptime_pct < 90 AS failed, now.downtime_pct,
                before.downtime_pct AS downtime_before, before.uptime_pct < 90 AS failed_before,
                COALESCE(before.counted_spills, 0) AS spills_before,
-               s.site_type, s.install_year
+               s.site_type, s.first_data_year
         FROM fact_site_year now
         JOIN fact_site_year before ON before.site_id = now.site_id AND before.year = now.year - 1
         JOIN dim_site s ON s.site_id = now.site_id
@@ -38,9 +38,9 @@ def consecutive_years(db: duckdb.DuckDBPyConnection, year: int) -> pd.DataFrame:
     ).df()
     pairs["sewer_network"] = pairs["site_type"] == "Sewer network"
     pairs["pumping_station"] = pairs["site_type"] == "Pumping station"
-    pairs["installed_2023_on"] = pairs["install_year"] >= 2023
-    pairs["installed_by_2019"] = pairs["install_year"] <= 2019
-    flags = ["failed", "failed_before", "sewer_network", "pumping_station", "installed_2023_on", "installed_by_2019"]
+    pairs["recording_from_2023"] = pairs["first_data_year"] >= 2023
+    pairs["recording_by_2019"] = pairs["first_data_year"] <= 2019
+    flags = ["failed", "failed_before", "sewer_network", "pumping_station", "recording_from_2023", "recording_by_2019"]
     return pairs.astype({flag: int for flag in flags})
 
 
@@ -50,8 +50,8 @@ def odds_of_failing(pairs: pd.DataFrame) -> pd.DataFrame:
         "sewer_network": "On the sewer network (vs treatment works and other)",
         "pumping_station": "At a pumping station (vs treatment works and other)",
         "failed_before": "Failed the year before",
-        "installed_2023_on": "Installed in 2023 or later (vs 2020-22)",
-        "installed_by_2019": "Installed by 2019 (vs 2020-22)",
+        "recording_from_2023": "First data in 2023 or later (vs 2020-22)",
+        "recording_by_2019": "First data by 2019 (vs 2020-22)",
     }
     fit = smf.logit("failed ~ " + " + ".join(names), data=pairs).fit(disp=False)
     interval = np.exp(fit.conf_int())
@@ -76,15 +76,20 @@ def compare_predictions(train: pd.DataFrame, test: pd.DataFrame, picks: tuple[in
     return pd.DataFrame(rows, columns=["method", "sites_checked", "failures_found"])
 
 
+def results(db: duckdb.DuckDBPyConnection) -> dict[str, pd.DataFrame]:
+    year_2024, year_2025 = consecutive_years(db, 2024), consecutive_years(db, 2025)
+    odds = pd.concat([odds_of_failing(year_2024).assign(year=2024), odds_of_failing(year_2025).assign(year=2025)], ignore_index=True)
+    return {"fact_driver": odds, "fact_prediction": compare_predictions(year_2024, year_2025)}
+
+
 def main() -> None:
     with duckdb.connect() as db:
         build(db)
-        year_2024, year_2025 = consecutive_years(db, 2024), consecutive_years(db, 2025)
-    odds = pd.concat([odds_of_failing(year_2024).assign(year=2024), odds_of_failing(year_2025).assign(year=2025)])
-    predictions = compare_predictions(year_2024, year_2025)
-    odds.to_csv(GOLD / "fact_driver.csv", index=False)
-    predictions.to_csv(GOLD / "fact_prediction.csv", index=False)
-    print(odds.round(3).to_string(index=False), predictions.to_string(index=False), sep="\n\n")
+        stop_if_wrong(db)
+        tables = results(db)
+    for name, table in tables.items():
+        table.to_csv(GOLD / f"{name}.csv", index=False)
+        print(table.round(3).to_string(index=False), end="\n\n")
 
 
 if __name__ == "__main__":

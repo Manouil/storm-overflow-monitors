@@ -21,12 +21,12 @@ table Site
 		summarizeBy: none
 		sourceColumn: site_type
 
-	column 'Install year'
+	column 'First data year'
 		dataType: int64
 		formatString: 0
-		lineageTag: 53f99003-c958-5f18-9ced-d5d62304a9d6
+		lineageTag: a3f94d92-fcb2-5447-9086-c2c8720da824
 		summarizeBy: none
-		sourceColumn: install_year
+		sourceColumn: first_data_year
 
 	column 'Receiving water'
 		dataType: string
@@ -68,7 +68,8 @@ table Site
 		source =
 				let
 				    Source = LoadCsv("dim_site.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"site_name", type text}, {"site_type", type text}, {"install_year", Int64.Type}, {"receiving_water", type text}, {"local_authority", type text}, {"latitude", type number}, {"longitude", type number}, {"last_return_year", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"site_id", "site_name", "site_type", "first_data_year", "receiving_water", "local_authority", "latitude", "longitude", "last_return_year"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"site_id", type text}, {"site_name", type text}, {"site_type", type text}, {"first_data_year", Int64.Type}, {"receiving_water", type text}, {"local_authority", type text}, {"latitude", type number}, {"longitude", type number}, {"last_return_year", Int64.Type}}, "en-GB")
 				in
 				    Typed
 

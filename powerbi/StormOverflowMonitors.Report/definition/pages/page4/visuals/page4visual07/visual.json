@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page4visual07",
   "position": {
-    "x": 816,
-    "y": 108,
+    "x": 800,
+    "y": 228,
     "z": 7000,
-    "width": 440,
-    "height": 588,
+    "width": 456,
+    "height": 200,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,33 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Map"
+                      "Entity": "Year"
                     }
                   },
-                  "Property": "Site ID"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Map.Site ID",
-              "nativeQueryRef": "Site ID",
+              "queryRef": "Year.Year",
+              "nativeQueryRef": "Year",
               "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key measures"
-                    }
-                  },
-                  "Property": "Map longitude"
-                }
-              },
-              "queryRef": "Key measures.Map longitude",
-              "nativeQueryRef": "Map longitude"
             }
           ]
         },
@@ -60,49 +42,77 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Map latitude"
+                  "Property": "New failures"
                 }
               },
-              "queryRef": "Key measures.Map latitude",
-              "nativeQueryRef": "Map latitude"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "Key measures.New failures",
+              "nativeQueryRef": "New failures",
+              "displayName": "Passed the year before"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Map"
+                      "Entity": "Key measures"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Repeat failures"
                 }
               },
-              "queryRef": "Map.State",
-              "nativeQueryRef": "State"
+              "queryRef": "Key measures.Repeat failures",
+              "nativeQueryRef": "Repeat failures",
+              "displayName": "Failed the year before"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Year"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
-      "categoryAxis": [
+      "labels": [
         {
           "properties": {
             "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "showAxisTitle": {
+            "axisType": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Categorical'"
                 }
               }
             }
@@ -112,21 +122,7 @@
       "valueAxis": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -162,131 +158,6 @@
             }
           }
         }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D3DAE1'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Map"
-                          }
-                        },
-                        "Property": "State"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'All other monitors'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C62828'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Map"
-                          }
-                        },
-                        "Property": "State"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Over 36.5 days'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1769AA'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Map"
-                          }
-                        },
-                        "Property": "State"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Under 36.5 days'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -303,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where they are'"
+                  "Value": "'Monitors below 90%, by result the year before'"
                 }
               }
             }

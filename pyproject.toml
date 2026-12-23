@@ -3,7 +3,7 @@ name = "storm-overflow-monitors"
 version = "0.1.0"
 description = "Which storm overflow monitors should Anglian Water fix first?"
 requires-python = ">=3.11"
-dependencies = ["duckdb", "pandas", "requests", "scikit-learn", "statsmodels"]
+dependencies = ["duckdb", "openpyxl", "pandas", "requests", "scikit-learn", "statsmodels"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

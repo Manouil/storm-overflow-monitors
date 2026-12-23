@@ -1,4 +1,4 @@
-/// The published 2025-26 spill figure, split into its two parts.
+/// The reported 2025-26 spill figure, split into its three parts.
 table 'Spill figure'
 	lineageTag: a95f9371-6bd3-5c52-9e4f-b09e56b06df9
 
@@ -7,6 +7,15 @@ table 'Spill figure'
 		lineageTag: b41a6a52-7661-5af8-9915-eb3f43a3dc20
 		summarizeBy: none
 		sourceColumn: component
+		sortByColumn: 'Sort order'
+
+	column 'Sort order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dff3d814-741e-5c2f-bcda-932616191936
+		summarizeBy: none
+		sourceColumn: sort_order
 
 	column 'Spills per overflow'
 		dataType: double
@@ -21,7 +30,8 @@ table 'Spill figure'
 		source =
 				let
 				    Source = LoadCsv("fact_spill_figure.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"component", type text}, {"spills_per_overflow", type number}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"component", "sort_order", "spills_per_overflow"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"component", type text}, {"sort_order", Int64.Type}, {"spills_per_overflow", type number}}, "en-GB")
 				in
 				    Typed
 

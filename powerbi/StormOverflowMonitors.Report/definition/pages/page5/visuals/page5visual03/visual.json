@@ -136,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Odds of failing (1.0 = no effect, low to high = 95% range)'"
+                  "Value": "'Odds of failing (1.0 = no link, low to high = 95% range)'"
                 }
               }
             }

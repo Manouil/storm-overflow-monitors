@@ -12,10 +12,24 @@ SELECT DISTINCT company, company = 'Anglian Water' AS is_anglian FROM silver_sit
 -- One row per Anglian site, described by its most recent return.
 CREATE OR REPLACE TABLE dim_site AS
 SELECT
-    site_id, site_name, site_type, install_year, receiving_water, local_authority, latitude, longitude,
+    site_id, site_name, site_type, first_data_year, receiving_water, local_authority, latitude, longitude,
     year AS last_return_year
 FROM silver_anglian
-QUALIFY ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY year DESC) = 1;
+QUALIFY ROW_NUMBER() OVER (PARTITION BY site_id ORDER BY year DESC) = 1
+ORDER BY site_id;
+
+-- Short reason labels, which also merge two spellings of the maintenance reason.
+CREATE OR REPLACE MACRO short_reason(reason) AS CASE
+    WHEN reason LIKE 'Power%'        THEN 'Power'
+    WHEN reason LIKE 'Comms%'        THEN 'Communications'
+    WHEN reason LIKE 'Sensor%'       THEN 'Sensor'
+    WHEN reason LIKE 'Telemetry%'    THEN 'Data transfer or storage'
+    WHEN reason LIKE 'Installation%' THEN 'Installation or design'
+    WHEN reason LIKE 'Capital%'      THEN 'Maintenance works'
+    WHEN reason LIKE 'No longer%'    THEN 'Overflow closing'
+    WHEN reason IS NULL              THEN 'Not given'
+    ELSE 'Other'
+END;
 
 CREATE OR REPLACE TABLE fact_site_year AS
 SELECT
@@ -24,71 +38,62 @@ SELECT
     counted_spills,
     counted_spills IS NOT NULL                              AS has_spill_data,
     uptime_pct >= 90                                        AS meets_90,
-    downtime_reason, downtime_action
+    CASE WHEN uptime_pct < 90 THEN short_reason(downtime_reason) END AS downtime_reason,
+    -- What the company said it had done about a failing monitor when it sent the return.
+    CASE
+        WHEN uptime_pct >= 90                               THEN 'Passed'
+        WHEN downtime_reason LIKE 'No longer%'              THEN 'Closing'
+        WHEN downtime_action LIKE 'Resolved%after reporting year' THEN 'Resolved after year end'
+        WHEN downtime_action LIKE 'Resolved%'               THEN 'Resolved in the year'
+        ELSE 'Still open'
+    END                                                     AS status
 FROM silver_anglian
-WHERE uptime_pct IS NOT NULL;
+WHERE uptime_pct IS NOT NULL
+ORDER BY year, site_id;
 
 -- Industry comparison, kept as sums so that Power BI can average them correctly.
+-- 2023 is left out: that year's uptime was counted from the day a monitor was installed, not from
+-- 1 January, and 27% of Anglian's monitors were installed during 2023. See docs/data_quality.md.
 CREATE OR REPLACE TABLE fact_company_year AS
 SELECT
     year, company, site_type,
     COUNT(uptime_pct)                                       AS sites,
-    SUM(100 - uptime_pct)                                   AS downtime_points,
-    COUNT(*) FILTER (WHERE uptime_pct < 90)                 AS sites_below_90,
-    SUM(counted_spills)                                     AS counted_spills
+    SUM(100 - uptime_pct)                                   AS downtime_points
 FROM silver_site_year
-GROUP BY ALL;
+WHERE year >= 2024
+GROUP BY ALL
+ORDER BY ALL;
+
+-- Uptime as each company reported it to Ofwat, which is the figure Ofwat compares.
+CREATE OR REPLACE TABLE fact_published_uptime AS
+SELECT company, uptime_pct, RANK() OVER (ORDER BY uptime_pct DESC) AS place
+FROM read_csv(getvariable('reference') || '/published_uptime_2025.csv')
+ORDER BY place;
 
 CREATE OR REPLACE TABLE fact_reason AS
-SELECT
-    company,
-    -- Short labels, which also merge two spellings of the maintenance reason.
-    CASE
-        WHEN downtime_reason LIKE 'Power%'               THEN 'Power'
-        WHEN downtime_reason LIKE 'Comms%'               THEN 'Communications'
-        WHEN downtime_reason LIKE 'Sensor%'              THEN 'Sensor'
-        WHEN downtime_reason LIKE 'Telemetry%'           THEN 'Data transfer or storage'
-        WHEN downtime_reason LIKE 'Installation%'        THEN 'Installation or design'
-        WHEN downtime_reason LIKE 'Capital%'             THEN 'Maintenance works'
-        WHEN downtime_reason LIKE 'No longer%'           THEN 'Overflow closing'
-        WHEN downtime_reason IS NULL                     THEN 'Not given'
-        ELSE 'Other'
-    END                                                  AS downtime_reason,
-    COUNT(*)                                             AS sites_below_90
+SELECT company, short_reason(downtime_reason) AS downtime_reason, COUNT(*) AS sites_below_90
 FROM silver_site_year
 WHERE year = 2025 AND uptime_pct < 90
-GROUP BY ALL;
+GROUP BY ALL
+ORDER BY ALL;
 
--- Monitors the live feed shows as offline. 36.5 days is 10% of a year, so an outage longer than that
--- would miss the 90% test if it counts as downtime. It may not: see docs/data_quality.md.
-CREATE OR REPLACE TABLE fact_offline_now AS
-WITH outage AS (
-    SELECT
-        site_id, status_start, snapshot_time,
-        date_diff('minute', status_start, snapshot_time) / 1440.0 AS days_offline,
-        date_diff('minute', GREATEST(status_start, date_trunc('year', snapshot_time)), snapshot_time) / 1440.0 AS days_offline_this_year
-    FROM silver_live
-    WHERE status = 'Offline'
-)
+-- What happened next to each site, by its state the year before.
+CREATE OR REPLACE TABLE fact_turnover AS
 SELECT
-    outage.*,
-    GREATEST(36.5 - days_offline_this_year, 0)              AS days_left,
-    CASE WHEN days_offline_this_year >= 36.5 THEN 'Over 36.5 days' ELSE 'Under 36.5 days' END AS state,
-    -- Most urgent first: outages still under the limit, starting with the fewest days left.
-    ROW_NUMBER() OVER (ORDER BY days_offline_this_year >= 36.5, days_offline_this_year DESC, outage.site_id) AS priority,
-    last_return.uptime_pct                                  AS uptime_2025
-FROM outage
-LEFT JOIN fact_site_year last_return ON last_return.site_id = outage.site_id AND last_return.year = 2025;
+    now.year, before.status AS status_before,
+    COUNT(*)                                                AS sites,
+    COUNT(*) FILTER (WHERE now.uptime_pct < 90)             AS failed
+FROM fact_site_year now
+JOIN fact_site_year before ON before.site_id = now.site_id AND before.year = now.year - 1
+GROUP BY ALL
+ORDER BY ALL;
 
--- One row per monitored overflow for the map, so offline monitors can be seen among the rest.
+-- One row per monitored overflow for the map.
 CREATE OR REPLACE TABLE fact_map AS
-SELECT s.site_id, COALESCE(o.state, 'All other monitors') AS state, s.latitude, s.longitude
+SELECT
+    s.site_id, s.site_name, s.latitude, s.longitude,
+    CASE f.status WHEN 'Passed' THEN 'Passed' WHEN 'Still open' THEN 'Failed, still open' ELSE 'Failed, resolved or closing' END AS state
 FROM dim_site s
-LEFT JOIN fact_offline_now o USING (site_id)
-WHERE s.last_return_year = 2025 AND s.latitude IS NOT NULL;
-
--- The published spill figure, split into its two parts (performance report lines 3E.12 and 3E.13).
-CREATE OR REPLACE TABLE fact_spill_figure AS
-SELECT CASE line WHEN '3E.12' THEN 'Recorded by monitors' ELSE 'Added for offline monitors' END AS component, value AS spills_per_overflow
-FROM silver_performance_report
-WHERE line IN ('3E.12', '3E.13') AND attribute LIKE 'Performance level%';
+JOIN fact_site_year f ON f.site_id = s.site_id AND f.year = 2025
+WHERE s.latitude IS NOT NULL
+ORDER BY s.site_id;

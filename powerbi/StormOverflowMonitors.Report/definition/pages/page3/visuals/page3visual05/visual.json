@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page3visual05",
   "position": {
-    "x": 960,
+    "x": 804,
     "y": 108,
     "z": 5000,
-    "width": 296,
+    "width": 220,
     "height": 104,
     "tabOrder": 5000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Reported spills after repairs"
+                  "Property": "Reported spills, what if"
                 }
               },
-              "queryRef": "Key measures.Reported spills after repairs",
-              "nativeQueryRef": "Reported spills after repairs"
+              "queryRef": "Key measures.Reported spills, what if",
+              "nativeQueryRef": "Reported spills, what if"
             }
           ]
         }

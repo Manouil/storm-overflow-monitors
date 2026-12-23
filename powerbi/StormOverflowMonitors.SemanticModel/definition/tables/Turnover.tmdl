@@ -1,0 +1,44 @@
+/// What happened to each monitor, by its state the year before.
+table Turnover
+	lineageTag: e51adfde-56f8-5c73-a751-cf5f8b7c5f49
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 267a1381-1a9e-5e26-963b-202057728334
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Status before'
+		dataType: string
+		lineageTag: d8809b09-6c3b-5e88-8741-3cc002826881
+		summarizeBy: none
+		sourceColumn: status_before
+
+	column Sites
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 855e2680-0fa7-5fa3-a0c9-9d7c7f2f9184
+		summarizeBy: none
+		sourceColumn: sites
+
+	column Failed
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b6d1a61f-b4b2-511d-ad49-d2ae94fb76ec
+		summarizeBy: none
+		sourceColumn: failed
+
+	partition Turnover = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_turnover.csv"),
+				    Kept = Table.SelectColumns(Source, {"year", "status_before", "sites", "failed"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"year", Int64.Type}, {"status_before", type text}, {"sites", Int64.Type}, {"failed", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page3visual04",
   "position": {
-    "x": 648,
+    "x": 572,
     "y": 108,
     "z": 4000,
-    "width": 296,
+    "width": 220,
     "height": 104,
     "tabOrder": 4000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Share passing after repairs"
+                  "Property": "Share passing, what if"
                 }
               },
-              "queryRef": "Key measures.Share passing after repairs",
-              "nativeQueryRef": "Share passing after repairs"
+              "queryRef": "Key measures.Share passing, what if",
+              "nativeQueryRef": "Share passing, what if"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overflows at 90% uptime or more'"
+                  "Value": "'Overflows at 90% or more'"
                 }
               }
             }

@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Anglian rank (latest)"
+                  "Property": "Spills that lower the payment"
                 }
               },
-              "queryRef": "Key measures.Anglian rank (latest)",
-              "nativeQueryRef": "Anglian rank (latest)"
+              "queryRef": "Key measures.Spills that lower the payment",
+              "nativeQueryRef": "Spills that lower the payment"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Uptime rank, of 11 companies'"
+                  "Value": "'Of which lowers Ofwat''s payment'"
                 }
               }
             }

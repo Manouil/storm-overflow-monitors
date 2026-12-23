@@ -1,0 +1,9 @@
+year,status_before,sites,failed
+2024,Passed,1331,86
+2024,Resolved after year end,3,0
+2024,Resolved in the year,45,3
+2024,Still open,49,12
+2025,Passed,1335,82
+2025,Resolved after year end,11,9
+2025,Resolved in the year,30,16
+2025,Still open,64,12

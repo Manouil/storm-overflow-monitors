@@ -13,10 +13,12 @@ ref table Year
 ref table 'Site type'
 ref table Company
 ref table Site
+ref table Scenario
 ref table 'Site year'
 ref table 'Company year'
+ref table 'Published uptime'
 ref table 'Downtime reason'
-ref table 'Offline now'
+ref table Turnover
 ref table Map
 ref table 'Repair plan'
 ref table Repair
@@ -24,5 +26,4 @@ ref table 'Spill figure'
 ref table 'Data check'
 ref table Driver
 ref table Prediction
-ref table 'Repair count'
 ref table 'Key measures'

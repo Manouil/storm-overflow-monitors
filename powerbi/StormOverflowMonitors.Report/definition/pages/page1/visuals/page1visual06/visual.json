@@ -10,7 +10,7 @@
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Year"
+                      "Entity": "Spill figure"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Component"
                 }
               },
-              "queryRef": "Year.Year",
-              "nativeQueryRef": "Year",
+              "queryRef": "Spill figure.Component",
+              "nativeQueryRef": "Component",
               "active": true
             }
           ]
@@ -42,27 +42,12 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Anglian uptime"
+                  "Property": "Spills by part"
                 }
               },
-              "queryRef": "Key measures.Anglian uptime",
-              "nativeQueryRef": "Anglian uptime",
-              "displayName": "Anglian Water"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Key measures"
-                    }
-                  },
-                  "Property": "Other companies uptime"
-                }
-              },
-              "queryRef": "Key measures.Other companies uptime",
-              "nativeQueryRef": "Other companies uptime",
-              "displayName": "Average of other companies"
+              "queryRef": "Key measures.Spills by part",
+              "nativeQueryRef": "Spills by part",
+              "displayName": "Spills per overflow"
             }
           ]
         }
@@ -74,10 +59,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Year"
+                    "Entity": "Spill figure"
                   }
                 },
-                "Property": "Year"
+                "Property": "Component"
               }
             },
             "direction": "Ascending"
@@ -108,13 +93,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
-                }
-              }
             }
           }
         }
@@ -128,20 +106,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0.92D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "0.985D"
-                }
-              }
             }
           }
         }
@@ -150,20 +114,6 @@
         {
           "properties": {
             "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -188,7 +138,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average monitor uptime'"
+                  "Value": "'What the reported figure is made of (spills per overflow)'"
                 }
               }
             }

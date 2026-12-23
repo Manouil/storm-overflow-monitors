@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page4visual03",
   "position": {
-    "x": 222,
+    "x": 336,
     "y": 108,
     "z": 3000,
-    "width": 182,
+    "width": 296,
     "height": 104,
     "tabOrder": 3000
   },
@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Monitors offline now"
+                  "Property": "Marked resolved"
                 }
               },
-              "queryRef": "Key measures.Monitors offline now",
-              "nativeQueryRef": "Monitors offline now"
+              "queryRef": "Key measures.Marked resolved",
+              "nativeQueryRef": "Marked resolved"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shown as offline'"
+                  "Value": "'Marked resolved in the return'"
                 }
               }
             }

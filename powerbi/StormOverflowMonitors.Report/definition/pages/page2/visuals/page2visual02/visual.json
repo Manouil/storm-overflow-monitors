@@ -42,11 +42,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Anglian downtime (latest)"
+                  "Property": "Anglian downtime, latest year"
                 }
               },
-              "queryRef": "Key measures.Anglian downtime (latest)",
-              "nativeQueryRef": "Anglian downtime (latest)",
+              "queryRef": "Key measures.Anglian downtime, latest year",
+              "nativeQueryRef": "Anglian downtime, latest year",
               "displayName": "Anglian Water"
             },
             {
@@ -57,11 +57,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Other companies downtime (latest)"
+                  "Property": "Other companies downtime, latest year"
                 }
               },
-              "queryRef": "Key measures.Other companies downtime (latest)",
-              "nativeQueryRef": "Other companies downtime (latest)",
+              "queryRef": "Key measures.Other companies downtime, latest year",
+              "nativeQueryRef": "Other companies downtime, latest year",
               "displayName": "Other companies"
             }
           ]
@@ -167,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of 2025 that monitors were offline, by type of site'"
+                  "Value": "'Share of 2025 offline, by type of site (sites with no type left out)'"
                 }
               }
             }
@@ -180,7 +180,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "hideSitetype",
+        "name": "onlySitetype",
         "field": {
           "Column": {
             "Expression": {

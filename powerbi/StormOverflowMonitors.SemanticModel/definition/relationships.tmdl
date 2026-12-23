@@ -22,13 +22,17 @@ relationship 78f80d80-3a89-5cf8-ad9a-714ff2b35b46
 	fromColumn: 'Company year'.'Site type'
 	toColumn: 'Site type'.'Site type'
 
+relationship 35ec62f1-4cee-5804-b9fa-ac5b33a3d8f8
+	fromColumn: 'Published uptime'.Company
+	toColumn: Company.Company
+
 relationship a2427641-017e-5b32-bd00-f0f41f0844cb
 	fromColumn: 'Downtime reason'.Company
 	toColumn: Company.Company
 
-relationship d4925f53-a1ac-5686-9e07-f531b9f0b805
-	fromColumn: 'Offline now'.'Site ID'
-	toColumn: Site.'Site ID'
+relationship dbf5db8d-c421-56f1-907c-566067d5b828
+	fromColumn: Turnover.Year
+	toColumn: Year.Year
 
 relationship f3476c97-317a-544b-b99f-b2f54123d68d
 	fromColumn: Map.'Site ID'

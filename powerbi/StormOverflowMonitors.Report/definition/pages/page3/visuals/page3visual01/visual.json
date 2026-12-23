@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Repairing 46 monitors would move the rating from red to amber",
+                    "value": "On 2025 data, restoring 46 monitors would have meant amber instead of red",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Repairs are ranked by how much each one lowers the reported spill figure. Move the slider to see what a different number achieves.",
+                    "value": "Longest offline first. Ofwat's payment gains most from the first 12. After that, it is the Environment Agency measure that improves. Assumes each had worked normally all year. Not an official result.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"

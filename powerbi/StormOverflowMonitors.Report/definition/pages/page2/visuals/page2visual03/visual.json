@@ -32,24 +32,6 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Site type"
-                    }
-                  },
-                  "Property": "Site type"
-                }
-              },
-              "queryRef": "Site type.Site type",
-              "nativeQueryRef": "Site type"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -60,12 +42,27 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Anglian downtime"
+                  "Property": "Anglian sewer downtime"
                 }
               },
-              "queryRef": "Key measures.Anglian downtime",
-              "nativeQueryRef": "Anglian downtime",
-              "displayName": "Downtime"
+              "queryRef": "Key measures.Anglian sewer downtime",
+              "nativeQueryRef": "Anglian sewer downtime",
+              "displayName": "Anglian Water"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Other companies sewer downtime"
+                }
+              },
+              "queryRef": "Key measures.Other companies sewer downtime",
+              "nativeQueryRef": "Other companies sewer downtime",
+              "displayName": "Monitors at nine other companies"
             }
           ]
         }
@@ -177,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anglian Water downtime by year'"
+                  "Value": "'Sewer network monitors: share of the year offline'"
                 }
               }
             }
@@ -186,66 +183,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "hideSitetype",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Site type"
-              }
-            },
-            "Property": "Site type"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "h",
-              "Entity": "Site type",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Not": {
-                  "Expression": {
-                    "In": {
-                      "Expressions": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "h"
-                              }
-                            },
-                            "Property": "Site type"
-                          }
-                        }
-                      ],
-                      "Values": [
-                        [
-                          {
-                            "Literal": {
-                              "Value": "'Other'"
-                            }
-                          }
-                        ]
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

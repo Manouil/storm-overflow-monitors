@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Rating (latest)"
+                  "Property": "Uptime status"
                 }
               },
-              "queryRef": "Key measures.Rating (latest)",
-              "nativeQueryRef": "Rating (latest)"
+              "queryRef": "Key measures.Uptime status",
+              "nativeQueryRef": "Uptime status"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rating under the 2026 uptime rule'"
+                  "Value": "'2025 data on the 2026 rule (not official)'"
                 }
               }
             }

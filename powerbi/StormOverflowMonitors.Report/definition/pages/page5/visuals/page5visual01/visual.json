@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Our figures match the published ones, with one known difference",
+                    "value": "Our figures match the published ones, or land very close",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Four published numbers are recalculated from site records and match. The spill total is about 3% lower, and the reason is not known.",
+                    "value": "Each figure is recalculated from site records. If one is too far from the published figure, the pipeline stops and exports nothing.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"

@@ -1,106 +1,71 @@
-year,company,site_type,sites,downtime_points,sites_below_90,counted_spills
-2023,Thames Water,Sewer network,287,4277.320000000001,108,3134.0
-2023,United Utilities,Sewer network,1555,13415.30412509585,196,56203.0
-2023,Wessex Water,Pumping station,388,528.0284479947738,10,9826.0
-2024,Dwr Cymru Welsh Water,Other,2281,14852.845376025874,300,111393.0
-2024,Wessex Water,Other,4,0.0,0,179.0
-2025,Southern Water,Treatment works,247,567.1699999999994,9,7339.0
-2025,Wessex Water,Pumping station,396,148.91950624239718,3,5645.0
-2023,Northumbrian Water,Treatment works,233,2532.9004746402484,39,13016.0
-2023,Southern Water,Sewer network,331,6407.8000000000075,121,4996.0
-2024,South West Water,Sewer network,576,1952.1537050836844,45,13380.0
-2024,Southern Water,Sewer network,331,5543.490000000008,124,4898.0
-2024,United Utilities,Treatment works,359,702.6899999999998,16,24465.0
-2025,Dwr Cymru Welsh Water,Other,2123,4605.180350490287,120,93810.0
-2025,Severn Trent Water,Pumping station,561,825.3999999999953,18,7067.0
-2025,South West Water,Sewer network,573,1087.382794901206,23,12376.0
-2023,Wessex Water,Other,4,1.1365772449999128,0,202.0
-2024,Dwr Cymru Welsh Water,Pumping station,29,250.41,5,1009.0
-2024,Northumbrian Water,Treatment works,230,1869.8199999999988,35,12726.0
-2024,Thames Water,Sewer network,255,1119.029999999999,27,3736.0
-2024,Wessex Water,Pumping station,388,335.3716833460846,8,10962.0
-2024,Yorkshire Water,Treatment works,358,758.589999999999,14,23517.0
-2025,Hafren Dyfrdwy,Other,54,45.95999999999998,1,1165.0
-2025,Thames Water,Treatment works,234,226.6299999999999,6,6866.0
-2025,Wessex Water,Other,4,0.28253424657529536,0,112.0
-2023,Anglian Water,Other,7,1.1200000000000045,0,243.0
-2023,Northumbrian Water,Pumping station,277,1910.0630246824282,31,8654.0
-2023,Yorkshire Water,Sewer network,1523,13285.08000000003,359,42498.0
-2024,United Utilities,Pumping station,341,1168.1899999999998,18,12794.0
-2025,Severn Trent Water,Treatment works,488,777.1599999999992,20,13778.0
-2025,Yorkshire Water,Sewer network,1516,7261.720000000058,185,29818.0
-2023,Anglian Water,Sewer network,456,2740.4400000000014,62,6122.0
-2023,Severn Trent Water,Treatment works,515,3543.199999999995,100,26703.0
-2024,Hafren Dyfrdwy,Other,54,271.31999999999994,11,1939.0
-2024,Anglian Water,Pumping station,513,944.3899999999994,21,11202.0
-2025,Anglian Water,Pumping station,515,612.5102739726025,13,3762.0
-2025,Northumbrian Water,Treatment works,230,812.1000000000001,20,8228.0
-2023,Thames Water,Pumping station,98,1171.94,31,1251.0
-2023,United Utilities,Pumping station,341,2516.3812387254325,42,13853.0
-2023,Wessex Water,Sewer network,635,1313.895943142237,41,14330.0
-2025,Wessex Water,Sewer network,664,1347.7821724187481,28,9305.0
-2023,Anglian Water,Pumping station,507,1030.24,20,7269.0
-2024,Anglian Water,Sewer network,468,2116.2399999999975,43,9382.0
-2024,Severn Trent Water,Treatment works,488,2106.119999999997,52,27797.0
-2025,Anglian Water,Sewer network,467,3613.6160692541857,81,4055.0
-2025,Dwr Cymru Welsh Water,Treatment works,29,20.510000000000048,0,1113.0
-2023,Dwr Cymru Welsh Water,Sewer network,69,857.2692968749998,13,1754.0
-2023,South West Water,Sewer network,576,4488.438356164386,106,14179.0
-2024,Dwr Cymru Welsh Water,Treatment works,29,47.34000000000002,2,2171.0
-2024,Northumbrian Water,Pumping station,277,1728.7599999999993,37,7881.0
-2024,Wessex Water,Treatment works,268,143.64112601462347,3,17505.0
-2024,Yorkshire Water,Pumping station,310,1243.149999999998,29,8142.0
-2025,Southern Water,Other,3,0.4999999999999858,0,21.0
-2025,Thames Water,Pumping station,98,252.02999999999997,7,655.0
-2025,United Utilities,Sewer network,1567,4978.930000000011,151,32059.0
-2023,Severn Trent Water,Pumping station,43,215.9,6,830.0
-2023,Southern Water,Other,3,78.1,1,42.0
-2024,Anglian Water,Treatment works,457,1621.5299999999988,41,23116.0
-2024,Severn Trent Water,Sewer network,1399,4967.580000000033,115,21793.0
-2024,Southern Water,Other,3,14.030000000000001,0,20.0
-2025,Anglian Water,Treatment works,454,1068.2497564688,23,8867.0
-2025,Dwr Cymru Welsh Water,Sewer network,69,139.73,3,1244.0
-2025,Northumbrian Water,Pumping station,278,1120.7099999999991,28,5309.0
-2023,Dwr Cymru Welsh Water,Other,2123,18179.979871778236,295,113626.0
-2023,Thames Water,Treatment works,234,553.62,13,12605.0
-2023,United Utilities,Treatment works,359,1083.7998039215677,24,27481.0
-2025,Southern Water,Sewer network,331,4073.63000000001,98,3031.0
-2023,Northumbrian Water,Sewer network,1055,5599.550065099858,136,24822.0
-2023,Southern Water,Treatment works,246,263.40000000000026,2,14652.0
-2023,Yorkshire Water,Pumping station,309,1283.4699999999987,23,8827.0
-2024,Anglian Water,Other,6,6.679999999999993,0,219.0
-2024,South West Water,Treatment works,392,1127.3371628972131,28,30835.0
-2024,Southern Water,Treatment works,247,501.46000000000004,7,15086.0
-2024,United Utilities,Sewer network,1570,9254.480000000014,182,40558.0
-2025,Anglian Water,Other,6,37.8043835616438,2,95.0
-2025,South West Water,Treatment works,391,678.0883961187124,17,24113.0
-2025,Yorkshire Water,Pumping station,310,398.25999999999965,8,5874.0
-2023,Wessex Water,Treatment works,268,215.23659525659397,6,17095.0
-2025,Southern Water,Pumping station,396,424.9699999999999,8,5163.0
-2025,Wessex Water,Treatment works,278,123.22557825875866,3,9380.0
-2023,Anglian Water,Treatment works,462,724.6799999999998,15,17989.0
-2023,Severn Trent Water,Sewer network,1868,11237.700000000043,307,32720.0
-2024,Severn Trent Water,Pumping station,561,1930.159999999998,48,12495.0
-2025,Dwr Cymru Welsh Water,Pumping station,24,38.43000000000001,2,486.0
-2025,Northumbrian Water,Sewer network,1053,5149.55,154,14239.0
-2023,Southern Water,Pumping station,396,858.0000000000002,18,9804.0
-2023,Yorkshire Water,Treatment works,358,1187.2199999999987,18,26436.0
-2024,South West Water,Pumping station,394,523.9709351599453,12,11958.0
-2024,Southern Water,Pumping station,396,643.7000000000004,16,9351.0
-2025,Severn Trent Water,Sewer network,1383,2223.909999999985,52,15626.0
-2025,South West Water,Pumping station,394,216.0861650176435,5,9675.0
-2025,Yorkshire Water,Treatment works,358,466.1999999999995,10,15739.0
-2023,Hafren Dyfrdwy,Other,49,257.90000000000003,8,1899.0
-2023,Dwr Cymru Welsh Water,Pumping station,29,324.2,5,797.0
-2023,South West Water,Pumping station,389,840.8205479452058,21,12241.0
-2024,Northumbrian Water,Sewer network,1052,5623.210000000022,148,20185.0
-2024,Thames Water,Treatment works,234,174.73000000000002,4,17543.0
-2024,Yorkshire Water,Sewer network,1517,9802.340000000055,207,36505.0
-2025,Thames Water,Sewer network,248,679.8399999999996,19,1668.0
-2025,United Utilities,Pumping station,343,669.2099999999998,25,10402.0
-2023,Dwr Cymru Welsh Water,Treatment works,29,217.26,3,1653.0
-2023,South West Water,Treatment works,391,2286.24904109589,48,31829.0
-2024,Dwr Cymru Welsh Water,Sewer network,68,750.5200000000001,12,1921.0
-2024,Thames Water,Pumping station,99,288.79,9,1782.0
-2024,Wessex Water,Sewer network,635,1525.3342129954056,40,15285.0
-2025,United Utilities,Treatment works,360,707.53,18,18382.0
+year,company,site_type,sites,downtime_points
+2024,Anglian Water,Other,6,6.679999999999993
+2024,Anglian Water,Pumping station,513,944.3899999999994
+2024,Anglian Water,Sewer network,468,2116.2399999999975
+2024,Anglian Water,Treatment works,457,1621.5299999999988
+2024,Dwr Cymru Welsh Water,Other,2281,14852.845376025873
+2024,Dwr Cymru Welsh Water,Pumping station,29,250.41
+2024,Dwr Cymru Welsh Water,Sewer network,68,750.5200000000001
+2024,Dwr Cymru Welsh Water,Treatment works,29,47.34000000000002
+2024,Hafren Dyfrdwy,Other,54,271.31999999999994
+2024,Northumbrian Water,Pumping station,277,1728.759999999999
+2024,Northumbrian Water,Sewer network,1052,5623.210000000025
+2024,Northumbrian Water,Treatment works,230,1869.819999999999
+2024,Severn Trent Water,Pumping station,561,1930.159999999998
+2024,Severn Trent Water,Sewer network,1399,4967.580000000033
+2024,Severn Trent Water,Treatment works,488,2106.119999999997
+2024,South West Water,Pumping station,394,523.9709351599453
+2024,South West Water,Sewer network,576,1952.1537050836844
+2024,South West Water,Treatment works,392,1127.3371628972131
+2024,Southern Water,Other,3,14.030000000000001
+2024,Southern Water,Pumping station,396,643.7000000000004
+2024,Southern Water,Sewer network,331,5543.490000000008
+2024,Southern Water,Treatment works,247,501.46000000000004
+2024,Thames Water,Pumping station,99,288.7900000000001
+2024,Thames Water,Sewer network,255,1119.029999999999
+2024,Thames Water,Treatment works,234,174.73000000000002
+2024,United Utilities,Pumping station,341,1168.1899999999998
+2024,United Utilities,Sewer network,1570,9254.480000000014
+2024,United Utilities,Treatment works,359,702.6899999999998
+2024,Wessex Water,Other,4,0.0
+2024,Wessex Water,Pumping station,388,335.3716833460846
+2024,Wessex Water,Sewer network,635,1525.3342129954056
+2024,Wessex Water,Treatment works,268,143.64112601462347
+2024,Yorkshire Water,Pumping station,310,1243.1499999999976
+2024,Yorkshire Water,Sewer network,1517,9802.340000000055
+2024,Yorkshire Water,Treatment works,358,758.589999999999
+2025,Anglian Water,Other,6,37.8
+2025,Anglian Water,Pumping station,515,619.4399999999991
+2025,Anglian Water,Sewer network,467,3608.6200000000003
+2025,Anglian Water,Treatment works,454,1068.1499999999985
+2025,Dwr Cymru Welsh Water,Other,2123,4605.180350490288
+2025,Dwr Cymru Welsh Water,Pumping station,24,38.43000000000001
+2025,Dwr Cymru Welsh Water,Sewer network,69,139.73
+2025,Dwr Cymru Welsh Water,Treatment works,29,20.510000000000048
+2025,Hafren Dyfrdwy,Other,54,45.95999999999998
+2025,Northumbrian Water,Pumping station,278,1120.7099999999994
+2025,Northumbrian Water,Sewer network,1053,5149.549999999998
+2025,Northumbrian Water,Treatment works,230,812.1000000000004
+2025,Severn Trent Water,Pumping station,561,825.3999999999953
+2025,Severn Trent Water,Sewer network,1383,2223.909999999985
+2025,Severn Trent Water,Treatment works,488,777.1599999999992
+2025,South West Water,Pumping station,394,216.0861650176435
+2025,South West Water,Sewer network,573,1087.382794901206
+2025,South West Water,Treatment works,391,678.0883961187124
+2025,Southern Water,Other,3,0.4999999999999858
+2025,Southern Water,Pumping station,396,424.9699999999999
+2025,Southern Water,Sewer network,331,4073.63000000001
+2025,Southern Water,Treatment works,247,567.1699999999994
+2025,Thames Water,Pumping station,98,252.02999999999997
+2025,Thames Water,Sewer network,248,679.8399999999996
+2025,Thames Water,Treatment works,234,226.6299999999999
+2025,United Utilities,Pumping station,343,669.2099999999998
+2025,United Utilities,Sewer network,1567,4978.930000000011
+2025,United Utilities,Treatment works,360,707.53
+2025,Wessex Water,Other,4,0.28253424657529536
+2025,Wessex Water,Pumping station,396,148.91950624239718
+2025,Wessex Water,Sewer network,664,1347.7821724187486
+2025,Wessex Water,Treatment works,278,123.22557825875866
+2025,Yorkshire Water,Pumping station,310,398.26
+2025,Yorkshire Water,Sewer network,1516,7261.720000000047
+2025,Yorkshire Water,Treatment works,358,466.1999999999995

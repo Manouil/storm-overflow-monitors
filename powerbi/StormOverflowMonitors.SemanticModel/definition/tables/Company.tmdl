@@ -21,7 +21,8 @@ table Company
 		source =
 				let
 				    Source = LoadCsv("dim_company.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"is_anglian", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"company", "is_anglian"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"company", type text}, {"is_anglian", Int64.Type}}, "en-GB")
 				in
 				    Typed
 

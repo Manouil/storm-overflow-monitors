@@ -22,7 +22,8 @@ table 'Site type'
 		source =
 				let
 				    Source = LoadCsv("dim_site_type.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"site_type", type text}, {"sort_order", Int64.Type}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"site_type", "sort_order"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"site_type", type text}, {"sort_order", Int64.Type}}, "en-GB")
 				in
 				    Typed
 

@@ -1,0 +1,37 @@
+/// 2025 uptime as each company reported it to Ofwat.
+table 'Published uptime'
+	lineageTag: 805aac86-67e2-5fd0-81a8-04ae7b21f812
+
+	column Company
+		dataType: string
+		isHidden
+		lineageTag: 082123b9-60f4-5fbb-85ab-b280eb78a651
+		summarizeBy: none
+		sourceColumn: company
+
+	column 'Uptime %'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 79718940-ad77-53cd-8bb6-da32308b740f
+		summarizeBy: none
+		sourceColumn: uptime_pct
+
+	column Place
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1da847c7-d1ca-54f6-a443-7613cc3de48e
+		summarizeBy: none
+		sourceColumn: place
+
+	partition 'Published uptime' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_published_uptime.csv"),
+				    Kept = Table.SelectColumns(Source, {"company", "uptime_pct", "place"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"company", type text}, {"uptime_pct", type number}, {"place", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

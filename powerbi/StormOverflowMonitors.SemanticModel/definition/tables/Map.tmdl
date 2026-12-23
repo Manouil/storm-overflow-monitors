@@ -1,12 +1,19 @@
-/// Position of every monitored overflow and whether it is offline.
+/// Position of every monitored overflow and its 2025 result.
 table Map
 	lineageTag: 235ed4f1-ebcf-53fd-b688-c27bc6dc1abf
 
 	column 'Site ID'
 		dataType: string
+		isHidden
 		lineageTag: 5ce34041-e46f-5595-b41e-3b257f2e0e39
 		summarizeBy: none
 		sourceColumn: site_id
+
+	column 'Site name'
+		dataType: string
+		lineageTag: 3502b9a3-6f89-57b7-99b4-d03c0cdb6700
+		summarizeBy: none
+		sourceColumn: site_name
 
 	column State
 		dataType: string
@@ -37,7 +44,8 @@ table Map
 		source =
 				let
 				    Source = LoadCsv("fact_map.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"state", type text}, {"latitude", type number}, {"longitude", type number}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"site_id", "site_name", "state", "latitude", "longitude"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"site_id", type text}, {"site_name", type text}, {"state", type text}, {"latitude", type number}, {"longitude", type number}}, "en-GB")
 				in
 				    Typed
 

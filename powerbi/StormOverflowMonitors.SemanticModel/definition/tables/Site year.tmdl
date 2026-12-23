@@ -60,18 +60,19 @@ table 'Site year'
 		summarizeBy: none
 		sourceColumn: downtime_reason
 
-	column Action
+	column Status
 		dataType: string
-		lineageTag: 9ee35a62-7f3b-5d85-bd50-53a01da20f03
+		lineageTag: 6feb60c2-99ea-5b84-8773-96b9492ac032
 		summarizeBy: none
-		sourceColumn: downtime_action
+		sourceColumn: status
 
 	partition 'Site year' = m
 		mode: import
 		source =
 				let
 				    Source = LoadCsv("fact_site_year.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"year", Int64.Type}, {"site_id", type text}, {"uptime_pct", type number}, {"downtime_pct", type number}, {"counted_spills", type number}, {"has_spill_data", Int64.Type}, {"meets_90", Int64.Type}, {"downtime_reason", type text}, {"downtime_action", type text}}, "en-GB")
+				    Kept = Table.SelectColumns(Source, {"year", "site_id", "uptime_pct", "downtime_pct", "counted_spills", "has_spill_data", "meets_90", "downtime_reason", "status"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"year", Int64.Type}, {"site_id", type text}, {"uptime_pct", type number}, {"downtime_pct", type number}, {"counted_spills", type number}, {"has_spill_data", Int64.Type}, {"meets_90", Int64.Type}, {"downtime_reason", type text}, {"status", type text}}, "en-GB")
 				in
 				    Typed
 

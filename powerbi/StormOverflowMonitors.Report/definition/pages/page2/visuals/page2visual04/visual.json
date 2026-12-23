@@ -167,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reasons given for monitors below 90% uptime, 2025'"
+                  "Value": "'Reasons companies gave for monitors below 90% uptime, 2025'"
                 }
               }
             }

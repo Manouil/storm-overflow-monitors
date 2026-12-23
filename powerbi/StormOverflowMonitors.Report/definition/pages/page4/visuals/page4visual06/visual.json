@@ -5,7 +5,7 @@
     "x": 24,
     "y": 228,
     "z": 6000,
-    "width": 776,
+    "width": 760,
     "height": 468,
     "tabOrder": 6000
   },
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Offline now"
+                      "Entity": "Repair"
                     }
                   },
-                  "Property": "Priority"
+                  "Property": "Rank"
                 }
               },
-              "queryRef": "Offline now.Priority",
-              "nativeQueryRef": "Priority",
-              "displayName": "No."
+              "queryRef": "Repair.Rank",
+              "nativeQueryRef": "Rank"
             },
             {
               "field": {
@@ -49,58 +48,43 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Offline now"
+                      "Entity": "Site type"
                     }
                   },
-                  "Property": "Offline since"
+                  "Property": "Site type"
                 }
               },
-              "queryRef": "Offline now.Offline since",
-              "nativeQueryRef": "Offline since"
+              "queryRef": "Site type.Site type",
+              "nativeQueryRef": "Site type",
+              "displayName": "Type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key measures"
+                    }
+                  },
+                  "Property": "Days offline"
+                }
+              },
+              "queryRef": "Key measures.Days offline",
+              "nativeQueryRef": "Days offline"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Offline now"
+                      "Entity": "Repair"
                     }
                   },
-                  "Property": "Days offline this year"
+                  "Property": "Reason"
                 }
               },
-              "queryRef": "Offline now.Days offline this year",
-              "nativeQueryRef": "Days offline this year",
-              "displayName": "Days this year"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Offline now"
-                    }
-                  },
-                  "Property": "Days left"
-                }
-              },
-              "queryRef": "Offline now.Days left",
-              "nativeQueryRef": "Days left"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Offline now"
-                    }
-                  },
-                  "Property": "Uptime 2025 %"
-                }
-              },
-              "queryRef": "Offline now.Uptime 2025 %",
-              "nativeQueryRef": "Uptime 2025 %",
-              "displayName": "Uptime 2025"
+              "queryRef": "Repair.Reason",
+              "nativeQueryRef": "Reason"
             }
           ]
         }
@@ -112,10 +96,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Offline now"
+                    "Entity": "Repair"
                   }
                 },
-                "Property": "Priority"
+                "Property": "Rank"
               }
             },
             "direction": "Ascending"
@@ -152,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monitors to check first (days left before 36.5)'"
+                  "Value": "'Faults still open when the 2025 return was sent'"
                 }
               }
             }
@@ -161,5 +145,62 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "onlyStatus",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Repair"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "h",
+              "Entity": "Repair",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "h"
+                          }
+                        },
+                        "Property": "Status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Still open'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

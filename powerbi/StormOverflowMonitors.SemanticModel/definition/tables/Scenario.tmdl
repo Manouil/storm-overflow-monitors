@@ -1,0 +1,29 @@
+/// How many more monitors had kept working in 2025.
+table Scenario
+	lineageTag: 0605b9c3-b285-5f9f-9be7-f8fed46cd077
+
+	column Repairs
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d28f8927-85c5-591e-9c59-deb5afcd8aa7
+		summarizeBy: none
+		sourceColumn: repairs
+
+	column Scenario
+		dataType: string
+		lineageTag: c5388ab1-0010-5764-b4f5-8f0fa0dc6615
+		summarizeBy: none
+		sourceColumn: scenario
+		sortByColumn: Repairs
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_scenario.csv"),
+				    Kept = Table.SelectColumns(Source, {"repairs", "scenario"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"repairs", Int64.Type}, {"scenario", type text}}, "en-GB")
+				in
+				    Typed
+

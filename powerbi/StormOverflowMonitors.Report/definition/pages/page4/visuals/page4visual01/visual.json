@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which monitors does the live feed show as offline?",
+                    "value": "27 faults were still open, but most 2025 failures were new",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "A list to check, not proof of failure. Four monitors the feed showed as offline in 2025 were still reported at 99.7% uptime or more that year.",
+                    "value": "82 of the 119 monitors that failed had passed the year before. To pass, a monitor must be offline for less than 36.5 days in the year. The typical failing one was offline for 113.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"
