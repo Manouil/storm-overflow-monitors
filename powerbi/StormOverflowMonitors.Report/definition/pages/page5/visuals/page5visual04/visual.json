@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "page5visual04",
+  "position": {
+    "x": 24,
+    "y": 424,
+    "z": 4000,
+    "width": 608,
+    "height": 280,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How each measure is defined",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#1F2933",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Uptime: share of the year a monitor was working, as reported to the Environment Agency.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Downtime adjustment (Ofwat): 100 spills multiplied by the average share of the year not monitored.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Overflows passing (Environment Agency, from 2026): overflows at 90% uptime or more, out of those with spill data. Red below 95%, green above 97.5%.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gain: spills removed from the adjustment, less the real spills a working monitor would record.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,6 @@
+measure,ours,published,tolerance,source,ours_shown,published_shown,matches
+Storm overflows,1442.0,1442.0,0.0,"Anglian report, line 3E.10","1,442","1,442",1
+Average uptime (%),96.3,96.3,0.05,"Anglian report, line 3E.11",96.3,96.3,1
+Downtime adjustment (spills per overflow),3.7,3.7,0.005,"Anglian report, line 3E.13",3.70,3.70,1
+Overflows at 90% uptime or more (%),91.7,91.7,0.05,Environment Agency report,91.7,91.7,1
+Monitored spills,16779.0,17325.0,0.0,"Anglian report, line 3E.9","16,779","17,325",0

@@ -1,0 +1,8 @@
+.venv/
+.tmp/
+__pycache__/
+data/raw/annual_return_*.csv
+data/raw/performance_report_*.csv
+*.egg-info/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

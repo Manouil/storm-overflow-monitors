@@ -1,0 +1,55 @@
+/// Logistic regression results: how each factor changes the odds of failing.
+table Driver
+	lineageTag: dec69574-e595-5442-9676-c0844fcbe38d
+
+	column Factor
+		dataType: string
+		lineageTag: 778d9118-5024-5e6b-8e97-2c1b3ce3a556
+		summarizeBy: none
+		sourceColumn: factor
+
+	column 'Odds ratio'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9bbbddc5-9773-50da-b1fd-d4f6a0851c4e
+		summarizeBy: none
+		sourceColumn: odds_ratio
+
+	column Low
+		dataType: double
+		formatString: 0.0
+		lineageTag: 73ebf0b8-79e7-5272-ac7a-cee7603d7838
+		summarizeBy: none
+		sourceColumn: low
+
+	column High
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1890a179-ea8d-504c-8943-f1049cacf148
+		summarizeBy: none
+		sourceColumn: high
+
+	column 'p value'
+		dataType: double
+		isHidden
+		formatString: 0.000
+		lineageTag: 075a321e-0cde-56c8-85c3-2310586d5493
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7afdf7ec-2aae-5a14-982d-7f2135c1b498
+		summarizeBy: none
+		sourceColumn: year
+
+	partition Driver = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_driver.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"factor", type text}, {"odds_ratio", type number}, {"low", type number}, {"high", type number}, {"p_value", type number}, {"year", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

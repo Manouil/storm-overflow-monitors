@@ -1,0 +1,39 @@
+relationship 27d6bebe-0d67-579e-af94-65e7961abd71
+	fromColumn: 'Site year'.Year
+	toColumn: Year.Year
+
+relationship 1a69a886-c8f7-5581-9e31-a0df7173ac15
+	fromColumn: 'Site year'.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship 9f88c9c7-55ff-5d77-a70c-a00954725b40
+	fromColumn: Site.'Site type'
+	toColumn: 'Site type'.'Site type'
+
+relationship e92ae621-b6e1-5af9-a35d-9bef84cca2db
+	fromColumn: 'Company year'.Year
+	toColumn: Year.Year
+
+relationship 62c5db56-fef7-56d4-8b34-29ee2f4efb61
+	fromColumn: 'Company year'.Company
+	toColumn: Company.Company
+
+relationship 78f80d80-3a89-5cf8-ad9a-714ff2b35b46
+	fromColumn: 'Company year'.'Site type'
+	toColumn: 'Site type'.'Site type'
+
+relationship a2427641-017e-5b32-bd00-f0f41f0844cb
+	fromColumn: 'Downtime reason'.Company
+	toColumn: Company.Company
+
+relationship d4925f53-a1ac-5686-9e07-f531b9f0b805
+	fromColumn: 'Offline now'.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship f3476c97-317a-544b-b99f-b2f54123d68d
+	fromColumn: Map.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship fc75bc14-1701-55c6-aede-a3b3845ffe56
+	fromColumn: Repair.'Site ID'
+	toColumn: Site.'Site ID'

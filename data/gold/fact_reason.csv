@@ -1,0 +1,57 @@
+company,downtime_reason,sites_below_90
+Southern Water,Overflow closing,1
+United Utilities,Other,6
+Anglian Water,Power,42
+Anglian Water,Maintenance works,1
+Wessex Water,Communications,1
+Anglian Water,Installation or design,18
+Anglian Water,Communications,31
+Northumbrian Water,Sensor,27
+Severn Trent Water,Data transfer or storage,11
+Wessex Water,Maintenance works,1
+Yorkshire Water,Communications,119
+Yorkshire Water,Installation or design,4
+Anglian Water,Data transfer or storage,21
+Severn Trent Water,Installation or design,29
+Severn Trent Water,Communications,18
+Southern Water,Sensor,102
+United Utilities,Sensor,153
+Yorkshire Water,Power,8
+Yorkshire Water,Maintenance works,6
+Dwr Cymru Welsh Water,Sensor,7
+Severn Trent Water,Power,2
+Severn Trent Water,Maintenance works,5
+South West Water,Sensor,10
+Wessex Water,Data transfer or storage,23
+Anglian Water,Sensor,4
+Northumbrian Water,Communications,130
+Northumbrian Water,Installation or design,21
+Severn Trent Water,Other,1
+Southern Water,Data transfer or storage,5
+Dwr Cymru Welsh Water,Data transfer or storage,5
+Northumbrian Water,Power,11
+Northumbrian Water,Maintenance works,3
+South West Water,Data transfer or storage,7
+Wessex Water,Sensor,9
+Severn Trent Water,Overflow closing,3
+United Utilities,Data transfer or storage,11
+Dwr Cymru Welsh Water,Communications,109
+Hafren Dyfrdwy,Sensor,1
+Dwr Cymru Welsh Water,Installation or design,1
+South West Water,Communications,11
+South West Water,Installation or design,5
+Anglian Water,Overflow closing,2
+Thames Water,Communications,23
+Thames Water,Installation or design,8
+United Utilities,Communications,14
+United Utilities,Installation or design,8
+Dwr Cymru Welsh Water,Maintenance works,3
+Northumbrian Water,Data transfer or storage,10
+Severn Trent Water,Sensor,21
+South West Water,Maintenance works,4
+South West Water,Power,8
+Southern Water,Communications,6
+Southern Water,Installation or design,1
+Thames Water,Maintenance works,1
+United Utilities,Power,2
+Yorkshire Water,Sensor,66

@@ -1,0 +1,20 @@
+/// Where the CSV files are: a web address ending in / or a folder on this computer ending in a backslash.
+expression DataFolder = "https://raw.githubusercontent.com/manouil/storm-overflow-monitors/main/data/gold/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: e6c4a43b-658a-519a-932c-969e5ac01fec
+
+	annotation PBI_ResultType = Text
+
+/// Reads one CSV file from DataFolder, uses its first row as headers and turns empty cells into nulls.
+expression LoadCsv =
+		(fileName as text) as table =>
+		let
+		    Address = DataFolder & fileName,
+		    File = if Text.StartsWith(DataFolder, "http") then Web.Contents(Address) else File.Contents(Address),
+		    Rows = Csv.Document(File, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+		    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers))
+		in
+		    Blanks
+	lineageTag: 3d1bfd56-81d4-5b1e-9cae-fa4eb1d15ff3
+
+	annotation PBI_ResultType = Function

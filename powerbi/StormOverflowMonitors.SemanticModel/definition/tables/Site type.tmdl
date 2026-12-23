@@ -1,0 +1,28 @@
+/// Where the monitor is installed.
+table 'Site type'
+	lineageTag: 753dea6e-0396-54b5-8e8b-44e7161850df
+
+	column 'Site type'
+		dataType: string
+		lineageTag: 91e7b62b-aa7f-594e-ab59-2b92fb83894e
+		summarizeBy: none
+		sourceColumn: site_type
+		sortByColumn: 'Sort order'
+
+	column 'Sort order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40739667-20dc-518e-b804-27462ef005c7
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition 'Site type' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_site_type.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_type", type text}, {"sort_order", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

@@ -1,0 +1,9 @@
+method,sites_checked,failures_found
+Last year's worst first,50,26.0
+Last year's worst first,100,37.0
+Logistic regression,50,23.0
+Logistic regression,100,32.0
+Random forest,50,25.0
+Random forest,100,33.0
+Picking at random,50,4.1
+Picking at random,100,8.3

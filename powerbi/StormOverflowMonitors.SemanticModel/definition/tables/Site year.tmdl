@@ -1,0 +1,77 @@
+/// Monitor uptime and spills for each Anglian site and year.
+table 'Site year'
+	lineageTag: fad081a8-39ff-5b62-b60d-74fcfbcda9bc
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf5001c2-3059-573e-a2d2-d4c02327e809
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 196f5fa4-5c56-5c10-8715-95c7e9672317
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column 'Uptime %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 26e34982-426f-5473-9037-cfec020690f0
+		summarizeBy: none
+		sourceColumn: uptime_pct
+
+	column 'Downtime %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f5f05ff4-a0f1-5c75-bb28-c051168fceb5
+		summarizeBy: none
+		sourceColumn: downtime_pct
+
+	column 'Counted spills'
+		dataType: double
+		formatString: 0
+		lineageTag: 96f9ea84-a46d-5fc9-81e5-b33865baf1da
+		summarizeBy: none
+		sourceColumn: counted_spills
+
+	column 'Has spill data'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 150cf9e9-e9f7-5628-a2a0-4720517f6578
+		summarizeBy: none
+		sourceColumn: has_spill_data
+
+	column 'Passes 90%'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9416946f-7720-5ee0-8827-eb119c8f8fc3
+		summarizeBy: none
+		sourceColumn: meets_90
+
+	column Reason
+		dataType: string
+		lineageTag: bb0c9f17-dae3-583b-80ec-8f1571fc0a32
+		summarizeBy: none
+		sourceColumn: downtime_reason
+
+	column Action
+		dataType: string
+		lineageTag: 9ee35a62-7f3b-5d85-bd50-53a01da20f03
+		summarizeBy: none
+		sourceColumn: downtime_action
+
+	partition 'Site year' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_site_year.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"year", Int64.Type}, {"site_id", type text}, {"uptime_pct", type number}, {"downtime_pct", type number}, {"counted_spills", type number}, {"has_spill_data", Int64.Type}, {"meets_90", Int64.Type}, {"downtime_reason", type text}, {"downtime_action", type text}}, "en-GB")
+				in
+				    Typed
+

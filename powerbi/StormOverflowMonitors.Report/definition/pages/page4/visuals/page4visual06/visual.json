@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "page4visual06",
+  "position": {
+    "x": 24,
+    "y": 228,
+    "z": 6000,
+    "width": 776,
+    "height": 468,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offline now"
+                    }
+                  },
+                  "Property": "Priority"
+                }
+              },
+              "queryRef": "Offline now.Priority",
+              "nativeQueryRef": "Priority",
+              "displayName": "No."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Site"
+                    }
+                  },
+                  "Property": "Site name"
+                }
+              },
+              "queryRef": "Site.Site name",
+              "nativeQueryRef": "Site name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offline now"
+                    }
+                  },
+                  "Property": "Offline since"
+                }
+              },
+              "queryRef": "Offline now.Offline since",
+              "nativeQueryRef": "Offline since"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offline now"
+                    }
+                  },
+                  "Property": "Days offline this year"
+                }
+              },
+              "queryRef": "Offline now.Days offline this year",
+              "nativeQueryRef": "Days offline this year",
+              "displayName": "Days used"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offline now"
+                    }
+                  },
+                  "Property": "Days left"
+                }
+              },
+              "queryRef": "Offline now.Days left",
+              "nativeQueryRef": "Days left"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Offline now"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Offline now.State",
+              "nativeQueryRef": "State"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Offline now"
+                  }
+                },
+                "Property": "Priority"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Offline monitors, most urgent first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

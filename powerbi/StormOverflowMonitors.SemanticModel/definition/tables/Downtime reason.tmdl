@@ -1,0 +1,34 @@
+/// Reasons companies gave for monitors below 90% uptime in 2025.
+table 'Downtime reason'
+	lineageTag: de432d6f-c98b-5c72-b8a2-29ccb6e7b792
+
+	column Company
+		dataType: string
+		isHidden
+		lineageTag: ea235854-5acc-5799-a369-33c2c0395205
+		summarizeBy: none
+		sourceColumn: company
+
+	column Reason
+		dataType: string
+		lineageTag: f1f4de7d-ede0-5a23-9d23-07fd54c5b849
+		summarizeBy: none
+		sourceColumn: downtime_reason
+
+	column 'Failing monitors'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0f9d5425-fbff-566a-8fc2-74701bdd4470
+		summarizeBy: none
+		sourceColumn: sites_below_90
+
+	partition 'Downtime reason' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_reason.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"downtime_reason", type text}, {"sites_below_90", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

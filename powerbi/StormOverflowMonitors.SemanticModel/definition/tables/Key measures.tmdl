@@ -1,0 +1,319 @@
+/// All report measures, grouped in folders in the order the report uses them.
+table 'Key measures'
+	lineageTag: ecd2d501-3a78-59c1-aa1b-8a6051b5348b
+
+	/// The figure Anglian Water reported to Ofwat for 2025-26.
+	measure 'Reported spills per overflow' = SUM('Spill figure'[Spills per overflow])
+		formatString: 0.00
+		displayFolder: 1 Headline
+		lineageTag: eb5afa48-b67b-5f94-96c6-da47e6b916fc
+
+	/// Ofwat counts an unmonitored overflow as spilling 100 times a year.
+	measure 'Spills added for offline monitors' = CALCULATE([Reported spills per overflow], 'Spill figure'[Component] = "Added for offline monitors")
+		formatString: 0.00
+		displayFolder: 1 Headline
+		lineageTag: 38f0f606-8b8d-56a7-a2d7-3bd9e2f3c570
+
+	/// Part of the reported figure that comes from downtime, not recorded spills.
+	measure 'Share added for offline monitors' = DIVIDE([Spills added for offline monitors], [Reported spills per overflow])
+		formatString: 0%
+		displayFolder: 1 Headline
+		lineageTag: 1b476f01-eb64-5ce4-901e-7d25c602d4f3
+
+	/// Most recent year in the data.
+	measure 'Latest year' = CALCULATE(MAX('Year'[Year]), ALL('Year'))
+		formatString: 0
+		displayFolder: 1 Headline
+		lineageTag: e4355377-5667-5e66-9db5-9114aa439928
+
+	/// Number of monitored overflows.
+	measure Monitors = COUNTROWS('Site year')
+		formatString: #,0
+		displayFolder: 2 Uptime
+		lineageTag: 18e56aea-f6b7-5c73-b8d8-00fb1a2aa020
+
+	/// Average share of the year that monitors were working.
+	measure 'Average uptime' = DIVIDE(AVERAGE('Site year'[Uptime %]), 100)
+		formatString: 0.0%
+		displayFolder: 2 Uptime
+		lineageTag: 6b471f31-6f67-5aee-97b7-25d51b39c5ee
+
+	/// Ofwat rule: 100 spills x the share of the year not monitored.
+	measure 'Downtime adjustment' =
+			VAR uptime = [Average uptime]
+			RETURN IF(NOT ISBLANK(uptime), 100 * (1 - uptime))
+		formatString: 0.00
+		displayFolder: 2 Uptime
+		lineageTag: 52e2489b-8dea-5f84-8d28-bbf6ec7f3264
+
+	/// Monitors working for less than 90% of the year.
+	measure 'Monitors below 90%' = CALCULATE([Monitors], 'Site year'[Passes 90%] = 0)
+		formatString: #,0
+		displayFolder: 2 Uptime
+		lineageTag: 91beecdd-f4ba-5c79-aed8-b64f9de9ca6f
+
+	/// Environment Agency 2026 method: overflows at 90% uptime or more, out of those with spill data.
+	measure 'Share passing 90%' =
+			VAR counted = CALCULATE([Monitors], 'Site year'[Has spill data] = 1)
+			VAR passing = CALCULATE([Monitors], 'Site year'[Has spill data] = 1, 'Site year'[Passes 90%] = 1)
+			RETURN DIVIDE(passing, counted)
+		formatString: 0.0%
+		displayFolder: 2 Uptime
+		lineageTag: 8fbfd250-77b3-5aa3-b46c-8aa057fc7227
+
+	/// Share passing in the most recent year.
+	measure 'Share passing 90% (latest)' =
+			VAR latest = [Latest year]
+			RETURN CALCULATE([Share passing 90%], 'Year'[Year] = latest)
+		formatString: 0.0%
+		displayFolder: 2 Uptime
+		lineageTag: 08722b5c-eb07-5225-b3fe-38336c17a5b7
+
+	/// Environment Agency limits: red below 95%, amber 95% to 97.5%, green above 97.5%.
+	measure 'Rating (latest)' =
+			VAR share = ROUND([Share passing 90% (latest)], 3)
+			RETURN SWITCH(TRUE(), ISBLANK(share), BLANK(), share > 0.975, "Green", share >= 0.95, "Amber", "Red")
+		displayFolder: 2 Uptime
+		lineageTag: 7d60db15-a89d-5f7f-8ff5-9edcdbb023f3
+
+	/// Average uptime for the selected company.
+	measure 'Company uptime' =
+			VAR sites = SUM('Company year'[Sites])
+			VAR downtime = SUM('Company year'[Downtime points])
+			RETURN IF(sites > 0, 1 - DIVIDE(downtime, sites * 100))
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: d9ecf32d-2a98-5a74-a058-725f4763d95d
+
+	/// Average uptime for the selected company in the most recent year.
+	measure 'Company uptime (latest)' =
+			VAR latest = [Latest year]
+			RETURN CALCULATE([Company uptime], 'Year'[Year] = latest)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: fbc5488f-cc74-50f4-9522-e568f2006ba1
+
+	/// Average uptime for Anglian Water.
+	measure 'Anglian uptime' = CALCULATE([Company uptime], 'Company'[Company] = "Anglian Water")
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 1e0b5a20-f625-546c-aabb-0ee68beb25b2
+
+	/// Simple average of the other ten companies.
+	measure 'Other companies uptime' = AVERAGEX(FILTER(ALL('Company'), 'Company'[Company] <> "Anglian Water"), [Company uptime])
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: e8570d9c-9d47-59a6-8950-04c191daebcf
+
+	/// Average downtime for Anglian Water.
+	measure 'Anglian downtime' =
+			VAR uptime = [Anglian uptime]
+			RETURN IF(NOT ISBLANK(uptime), 1 - uptime)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 159f7e7f-e93e-5884-9fab-5fd0f9e97dbf
+
+	/// Average downtime for the other companies.
+	measure 'Other companies downtime' =
+			VAR uptime = [Other companies uptime]
+			RETURN IF(NOT ISBLANK(uptime), 1 - uptime)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 630ff683-97f9-5871-98f0-b4172802cdb7
+
+	/// Average downtime for Anglian Water in the most recent year.
+	measure 'Anglian downtime (latest)' =
+			VAR latest = [Latest year]
+			RETURN CALCULATE([Anglian downtime], 'Year'[Year] = latest)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: d712e129-995e-591d-abce-20e77665570b
+
+	/// Average downtime for the other companies in the most recent year.
+	measure 'Other companies downtime (latest)' =
+			VAR latest = [Latest year]
+			RETURN CALCULATE([Other companies downtime], 'Year'[Year] = latest)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 81fcb6e7-d6df-50fe-b10f-c1edca33fb45
+
+	/// Average downtime for the selected company in the most recent year.
+	measure 'Company downtime (latest)' =
+			VAR uptime = [Company uptime (latest)]
+			RETURN IF(NOT ISBLANK(uptime), 1 - uptime)
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 79362c6b-c4a9-5b26-a8b2-32304b4259cd
+
+	/// Lets the chart colour Anglian Water differently.
+	measure 'Downtime, Anglian only' = IF(SELECTEDVALUE('Company'[Company]) = "Anglian Water", [Company downtime (latest)])
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: 99b7a391-b455-5c4c-a8a0-45c0144e70e9
+
+	/// Lets the chart colour the other companies in grey.
+	measure 'Downtime, others only' = IF(SELECTEDVALUE('Company'[Company]) <> "Anglian Water", [Company downtime (latest)])
+		formatString: 0.0%
+		displayFolder: 3 Industry
+		lineageTag: afd2e165-5afe-573d-9931-a93b9909f611
+
+	/// Anglian Water's place out of 11 for uptime, where 1 is best.
+	measure 'Anglian rank' = CALCULATE(RANKX(ALL('Company'), [Company uptime], , DESC), 'Company'[Company] = "Anglian Water")
+		formatString: 0
+		displayFolder: 3 Industry
+		lineageTag: 14baa01f-71b1-539b-bcd8-73dbfab9bbb0
+
+	/// Anglian Water's place out of 11 in the most recent year.
+	measure 'Anglian rank (latest)' =
+			VAR latest = [Latest year]
+			RETURN CALCULATE([Anglian rank], 'Year'[Year] = latest)
+		formatString: 0
+		displayFolder: 3 Industry
+		lineageTag: 39e54b30-1cad-5701-933f-dad5bf75b0de
+
+	/// Monitors below 90% uptime in 2025.
+	measure 'Failing monitors' = SUM('Downtime reason'[Failing monitors])
+		formatString: #,0
+		displayFolder: 4 Causes
+		lineageTag: bd60954b-7f35-5528-a070-d075da7faba4
+
+	/// Share of failing monitors with each stated reason.
+	measure 'Share of failures' = DIVIDE([Failing monitors], CALCULATE([Failing monitors], ALL('Downtime reason'[Reason])))
+		formatString: 0%
+		displayFolder: 4 Causes
+		lineageTag: 9429a1a6-71de-58fd-8795-87e155901ff5
+
+	/// Share of Anglian Water's failing monitors with each reason.
+	measure 'Anglian share of failures' = CALCULATE([Share of failures], 'Company'[Company] = "Anglian Water")
+		formatString: 0%
+		displayFolder: 4 Causes
+		lineageTag: 57113109-1419-519c-bdf3-e4f5e63b33c4
+
+	/// Share of all other companies' failing monitors with each reason.
+	measure 'Other companies share of failures' = CALCULATE([Share of failures], 'Company'[Company] <> "Anglian Water")
+		formatString: 0%
+		displayFolder: 4 Causes
+		lineageTag: 640499b1-648b-5878-963c-c5a27a9a2a4a
+
+	/// 2025 failures found by each method.
+	measure 'Failures found' = SUM('Prediction'[Failures found])
+		formatString: 0
+		displayFolder: 4 Causes
+		lineageTag: b5c85dc2-a302-596a-9a60-64a51b2e0183
+
+	/// Number of repairs picked on the slider.
+	measure 'Repairs chosen' = SELECTEDVALUE('Repair count'[Number of repairs], 46)
+		formatString: 0
+		displayFolder: 5 Repairs
+		lineageTag: 6b5405c4-d25c-52aa-9c67-60a2ab3ef324
+
+	/// Fall in the reported spill figure if the chosen repairs restore normal uptime for a full year.
+	measure 'Spills saved per overflow' =
+			VAR chosen = [Repairs chosen]
+			RETURN CALCULATE(SUM('Repair'[Net gain]), FILTER(ALL('Repair'), 'Repair'[Rank] <= chosen)) + 0
+		formatString: 0.00
+		displayFolder: 5 Repairs
+		lineageTag: d5a8a26c-31b9-517f-95ac-afd5edd65ee0
+
+	/// Reported figure less the spills saved.
+	measure 'Reported spills after repairs' = [Reported spills per overflow] - [Spills saved per overflow]
+		formatString: 0.00
+		displayFolder: 5 Repairs
+		lineageTag: 43276e5b-df1c-5aa7-bb63-51a0488566e8
+
+	/// Environment Agency share if every chosen repair reaches 90%.
+	measure 'Share passing after repairs' =
+			VAR chosen = [Repairs chosen]
+			VAR latest = [Latest year]
+			VAR counted = CALCULATE([Monitors], ALL('Site'), 'Year'[Year] = latest, 'Site year'[Has spill data] = 1)
+			VAR passing = CALCULATE([Monitors], ALL('Site'), 'Year'[Year] = latest, 'Site year'[Has spill data] = 1, 'Site year'[Passes 90%] = 1)
+			VAR silent = CALCULATE(SUM('Repair'[Adds to total]), FILTER(ALL('Repair'), 'Repair'[Rank] <= chosen))
+			RETURN DIVIDE(passing + chosen, counted + silent)
+		formatString: 0.0%
+		displayFolder: 5 Repairs
+		lineageTag: d42025ad-9559-5ee0-ae58-d1fab9cf660d
+
+	/// Rating the chosen repairs would earn.
+	measure 'Rating after repairs' =
+			VAR share = ROUND([Share passing after repairs], 3)
+			RETURN SWITCH(TRUE(), ISBLANK(share), BLANK(), share > 0.975, "Green", share >= 0.95, "Amber", "Red")
+		displayFolder: 5 Repairs
+		lineageTag: fd9fabec-3139-54b2-9ee8-463f812d4a68
+
+	/// Overflows passing after this many repairs.
+	measure 'Plan share' = SUM('Repair plan'[Share])
+		formatString: 0.0%
+		displayFolder: 5 Repairs
+		lineageTag: f3ab0476-c34b-5ca7-8fcd-3c4a03daa945
+
+	/// Amber starts here.
+	measure 'Plan amber limit' = MAX('Repair plan'[Amber from])
+		formatString: 0.0%
+		displayFolder: 5 Repairs
+		lineageTag: 0f7acfe4-c922-5141-8eb2-da8be5b16303
+
+	/// Green is above this.
+	measure 'Plan green limit' = MAX('Repair plan'[Green above])
+		formatString: 0.0%
+		displayFolder: 5 Repairs
+		lineageTag: c51f5529-48a5-5e6f-b15b-ffdeefe002d3
+
+	/// Marks the repairs picked on the slider.
+	measure 'In plan' =
+			VAR place = SELECTEDVALUE('Repair'[Rank])
+			RETURN IF(NOT ISBLANK(place), IF(place <= [Repairs chosen], "Fix", "Later"))
+		displayFolder: 5 Repairs
+		lineageTag: a6f66353-89ed-5b83-8d44-2099c4cbf08a
+
+	/// Monitors offline in the latest snapshot.
+	measure 'Monitors offline now' = COUNTROWS('Offline now') + 0
+		formatString: #,0
+		displayFolder: 6 Live
+		lineageTag: e8e8faa9-530e-545d-9f50-09e720dc2ed1
+
+	/// Offline for more than 36.5 days this year in the current outage alone.
+	measure 'Already failed this year' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Already failed") + 0
+		formatString: #,0
+		displayFolder: 6 Live
+		lineageTag: d3215620-b69a-5c8d-a4a0-278a42f08487
+
+	/// Offline, but still inside the 36.5 day allowance as far as we can see.
+	measure 'Can still pass this year' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Can still pass") + 0
+		formatString: #,0
+		displayFolder: 6 Live
+		lineageTag: 4914ca90-835c-51fa-8905-9492473a3886
+
+	/// When the live feed was saved.
+	measure 'Snapshot date' = FORMAT(MAX('Offline now'[Snapshot]), "d mmm yyyy")
+		displayFolder: 6 Live
+		lineageTag: 33109c35-d205-5671-aa29-83b319013bac
+
+	/// Map position, east to west.
+	measure 'Map longitude' = AVERAGE('Map'[Longitude])
+		formatString: 0.000
+		displayFolder: 6 Live
+		lineageTag: 01596a08-7039-5de3-a623-2ef1bd0c088f
+
+	/// Map position, south to north.
+	measure 'Map latitude' = AVERAGE('Map'[Latitude])
+		formatString: 0.000
+		displayFolder: 6 Live
+		lineageTag: 3e95edf7-ba0d-5336-8157-ce169c446eaf
+
+	/// Whether our figure matches the published one.
+	measure 'Check result' = IF(MIN('Data check'[Matches]) = 1, "Matches", "Differs")
+		displayFolder: 7 Checks
+		lineageTag: 9c8dea21-de41-529f-bedd-79f7177048a7
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05d8504e-6669-5f7c-8fda-896cb6fe0d54
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Key measures' = calculated
+		mode: import
+		source = { 0 }
+

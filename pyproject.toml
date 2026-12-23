@@ -1,0 +1,21 @@
+[project]
+name = "storm-overflow-monitors"
+version = "0.1.0"
+description = "Which storm overflow monitors should Anglian Water fix first?"
+requires-python = ">=3.11"
+dependencies = ["duckdb", "pandas", "requests", "scikit-learn", "statsmodels"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+cache_dir = ".tmp/pytest"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

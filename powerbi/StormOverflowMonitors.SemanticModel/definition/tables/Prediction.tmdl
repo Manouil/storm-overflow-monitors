@@ -1,0 +1,34 @@
+/// How many 2025 failures each method finds using only 2024 data.
+table Prediction
+	lineageTag: c96678eb-1bfe-5a78-a880-07a69a7da9f8
+
+	column Method
+		dataType: string
+		lineageTag: 00772ab7-1e32-5413-8e26-e54d06ab7be1
+		summarizeBy: none
+		sourceColumn: method
+
+	column 'Sites checked'
+		dataType: int64
+		formatString: 0
+		lineageTag: b2027189-aded-5851-808b-ca1d5cc3ca07
+		summarizeBy: none
+		sourceColumn: sites_checked
+
+	column 'Failures found'
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: d32886bb-c133-5909-bc1e-73b294f831f9
+		summarizeBy: none
+		sourceColumn: failures_found
+
+	partition Prediction = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_prediction.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"method", type text}, {"sites_checked", Int64.Type}, {"failures_found", type number}}, "en-GB")
+				in
+				    Typed
+

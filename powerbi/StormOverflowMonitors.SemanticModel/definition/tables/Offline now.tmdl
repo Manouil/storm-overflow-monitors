@@ -1,0 +1,68 @@
+/// Monitors shown as offline in the latest live snapshot.
+table 'Offline now'
+	lineageTag: 8717fcde-706b-559e-8ad1-fba914efe5d1
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 60aa0be3-fb5d-58dc-bcb9-8b54d9953c3c
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column 'Offline since'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d93a12b6-bda6-5162-bdd2-623e258480d3
+		summarizeBy: none
+		sourceColumn: status_start
+
+	column Snapshot
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 192f8955-8d9a-5715-8158-c543f8554011
+		summarizeBy: none
+		sourceColumn: snapshot_time
+
+	column 'Days offline'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3b971668-666c-5b3a-be1b-591b21b643b6
+		summarizeBy: none
+		sourceColumn: days_offline
+
+	column 'Days offline this year'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8ddd0721-bf06-5432-97db-01235e3a132c
+		summarizeBy: none
+		sourceColumn: days_offline_this_year
+
+	column 'Days left'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7a46b5d1-6bc4-5989-bfd3-5273338a80f6
+		summarizeBy: none
+		sourceColumn: days_left
+
+	column State
+		dataType: string
+		lineageTag: 03987736-3b1e-5bec-afc3-f1da534ccc65
+		summarizeBy: none
+		sourceColumn: state
+
+	column Priority
+		dataType: int64
+		formatString: 0
+		lineageTag: 27881c39-6f6e-5838-8462-71a6b72ff97c
+		summarizeBy: none
+		sourceColumn: priority
+
+	partition 'Offline now' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_offline_now.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"status_start", type datetime}, {"snapshot_time", type datetime}, {"days_offline", type number}, {"days_offline_this_year", type number}, {"days_left", type number}, {"state", type text}, {"priority", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

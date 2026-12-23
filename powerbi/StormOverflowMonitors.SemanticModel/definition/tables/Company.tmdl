@@ -1,0 +1,27 @@
+/// Water companies in England and Wales.
+table Company
+	lineageTag: 0187bfb5-0cab-5832-bdf3-dd6876603988
+
+	column Company
+		dataType: string
+		lineageTag: cc91d7b7-9fec-5b81-8631-dba52e0eff42
+		summarizeBy: none
+		sourceColumn: company
+
+	column 'Is Anglian'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e869390-0494-5434-acb2-fb1567044be3
+		summarizeBy: none
+		sourceColumn: is_anglian
+
+	partition Company = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_company.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"company", type text}, {"is_anglian", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

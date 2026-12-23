@@ -1,0 +1,43 @@
+/// Position of every monitored overflow and whether it is offline.
+table Map
+	lineageTag: 235ed4f1-ebcf-53fd-b688-c27bc6dc1abf
+
+	column 'Site ID'
+		dataType: string
+		lineageTag: 5ce34041-e46f-5595-b41e-3b257f2e0e39
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column State
+		dataType: string
+		lineageTag: 8f0f00fa-f72f-55d8-bad7-cc18095e1885
+		summarizeBy: none
+		sourceColumn: state
+
+	column Latitude
+		dataType: double
+		isHidden
+		formatString: 0.000
+		lineageTag: b0c54f3f-77d9-5a4b-8861-422bf5cf439d
+		summarizeBy: none
+		sourceColumn: latitude
+		dataCategory: Latitude
+
+	column Longitude
+		dataType: double
+		isHidden
+		formatString: 0.000
+		lineageTag: 927f3188-55c6-5b04-8448-68a88116bb62
+		summarizeBy: none
+		sourceColumn: longitude
+		dataCategory: Longitude
+
+	partition Map = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_map.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"state", type text}, {"latitude", type number}, {"longitude", type number}}, "en-GB")
+				in
+				    Typed
+

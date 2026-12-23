@@ -1,0 +1,67 @@
+/// Industry comparison by company, year and site type, stored as sums.
+table 'Company year'
+	lineageTag: a546b672-5da8-50c8-ac4b-7cebb4e2ab2f
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ca6b4e7-d4c6-5006-a0a6-852650b89f51
+		summarizeBy: none
+		sourceColumn: year
+
+	column Company
+		dataType: string
+		isHidden
+		lineageTag: 2ffd1a89-ffd3-5b02-9c46-342d3b5f6691
+		summarizeBy: none
+		sourceColumn: company
+
+	column 'Site type'
+		dataType: string
+		isHidden
+		lineageTag: 6508fd26-2cae-568e-b37a-5348d2883e2a
+		summarizeBy: none
+		sourceColumn: site_type
+
+	column Sites
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 591452f3-6ed3-51b2-a3cf-039ccd63b663
+		summarizeBy: none
+		sourceColumn: sites
+
+	column 'Downtime points'
+		dataType: double
+		isHidden
+		formatString: #,0.0
+		lineageTag: 159727b2-8d27-53de-8f13-246c8da8c7eb
+		summarizeBy: none
+		sourceColumn: downtime_points
+
+	column 'Sites below 90%'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 7cda75a0-2dba-58cf-b948-a4648558878e
+		summarizeBy: none
+		sourceColumn: sites_below_90
+
+	column 'Counted spills'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 167edd6b-ce3d-543b-8e11-51ada54443bd
+		summarizeBy: none
+		sourceColumn: counted_spills
+
+	partition 'Company year' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_company_year.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"year", Int64.Type}, {"company", type text}, {"site_type", type text}, {"sites", Int64.Type}, {"downtime_points", type number}, {"sites_below_90", Int64.Type}, {"counted_spills", type number}}, "en-GB")
+				in
+				    Typed
+

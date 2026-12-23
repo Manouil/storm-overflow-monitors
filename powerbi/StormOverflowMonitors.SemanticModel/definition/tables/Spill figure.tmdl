@@ -1,0 +1,27 @@
+/// The published 2025-26 spill figure, split into its two parts.
+table 'Spill figure'
+	lineageTag: a95f9371-6bd3-5c52-9e4f-b09e56b06df9
+
+	column Component
+		dataType: string
+		lineageTag: b41a6a52-7661-5af8-9915-eb3f43a3dc20
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'Spills per overflow'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: f008dc93-754a-5a90-bc74-a8cb01d4457f
+		summarizeBy: none
+		sourceColumn: spills_per_overflow
+
+	partition 'Spill figure' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_spill_figure.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"component", type text}, {"spills_per_overflow", type number}}, "en-GB")
+				in
+				    Typed
+

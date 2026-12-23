@@ -1,0 +1,71 @@
+/// Failing monitors in 2025, ranked by how much each repair lowers the reported spill figure.
+table Repair
+	lineageTag: 7f083027-5ddc-5fbb-8240-95dd426a8e8c
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 3a474efc-2de2-55bf-aeb7-3e0ecbd1dcd9
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column Rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 1511c99b-70b2-5d9e-90f5-850efcd21cac
+		summarizeBy: none
+		sourceColumn: repair_rank
+
+	column 'Uptime 2025 %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0941cb16-b0a1-51ec-b241-71c61111371e
+		summarizeBy: none
+		sourceColumn: uptime_pct
+
+	column 'Spills removed'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5ccfa158-0907-593a-9bbb-38a5b376a581
+		summarizeBy: none
+		sourceColumn: spills_removed
+
+	column 'Spills revealed'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cc2a8484-43e4-541f-ae09-5fb58af5c86d
+		summarizeBy: none
+		sourceColumn: spills_revealed
+
+	column 'Net gain'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 15181cd3-408a-51f9-aa31-4122afca8457
+		summarizeBy: none
+		sourceColumn: net_gain
+
+	column 'Cumulative gain'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: b82ba6bc-9259-51da-ba37-31a7bf4577e9
+		summarizeBy: none
+		sourceColumn: cumulative_gain
+
+	column 'Adds to total'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9fb6ced-4212-5f36-9ae9-aee880a4e5ef
+		summarizeBy: none
+		sourceColumn: adds_to_total
+
+	partition Repair = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_repair.csv"),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"repair_rank", Int64.Type}, {"uptime_pct", type number}, {"spills_removed", type number}, {"spills_revealed", type number}, {"net_gain", type number}, {"cumulative_gain", type number}, {"adds_to_total", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
