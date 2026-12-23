@@ -59,8 +59,8 @@ FROM silver_site_year
 WHERE year = 2025 AND uptime_pct < 90
 GROUP BY ALL;
 
--- Monitors offline in the live feed. A monitor fails the 90% test after 36.5 days offline in a
--- calendar year. Only the current outage is known, so days_offline_this_year is a minimum.
+-- Monitors the live feed shows as offline. 36.5 days is 10% of a year, so an outage longer than that
+-- would miss the 90% test if it counts as downtime. It may not: see docs/data_quality.md.
 CREATE OR REPLACE TABLE fact_offline_now AS
 WITH outage AS (
     SELECT
@@ -71,12 +71,14 @@ WITH outage AS (
     WHERE status = 'Offline'
 )
 SELECT
-    *,
+    outage.*,
     GREATEST(36.5 - days_offline_this_year, 0)              AS days_left,
-    CASE WHEN days_offline_this_year >= 36.5 THEN 'Already failed' ELSE 'Can still pass' END AS state,
-    -- Most urgent first: monitors that can still be saved, starting with the fewest days left.
-    ROW_NUMBER() OVER (ORDER BY days_offline_this_year >= 36.5, days_offline_this_year DESC, site_id) AS priority
-FROM outage;
+    CASE WHEN days_offline_this_year >= 36.5 THEN 'Over 36.5 days' ELSE 'Under 36.5 days' END AS state,
+    -- Most urgent first: outages still under the limit, starting with the fewest days left.
+    ROW_NUMBER() OVER (ORDER BY days_offline_this_year >= 36.5, days_offline_this_year DESC, outage.site_id) AS priority,
+    last_return.uptime_pct                                  AS uptime_2025
+FROM outage
+LEFT JOIN fact_site_year last_return ON last_return.site_id = outage.site_id AND last_return.year = 2025;
 
 -- One row per monitored overflow for the map, so offline monitors can be seen among the rest.
 CREATE OR REPLACE TABLE fact_map AS

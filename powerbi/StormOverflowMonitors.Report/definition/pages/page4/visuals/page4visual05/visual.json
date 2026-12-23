@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Can still pass this year"
+                  "Property": "Offline under 36.5 days"
                 }
               },
-              "queryRef": "Key measures.Can still pass this year",
-              "nativeQueryRef": "Can still pass this year"
+              "queryRef": "Key measures.Offline under 36.5 days",
+              "nativeQueryRef": "Offline under 36.5 days"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Can still pass'"
+                  "Value": "'Under 36.5 days'"
                 }
               }
             }

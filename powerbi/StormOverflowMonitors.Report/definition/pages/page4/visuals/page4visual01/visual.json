@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which monitors are offline, and which can still pass this year?",
+                    "value": "Which monitors does the live feed show as offline?",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2933",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "A monitor fails the 90% test after 36.5 days offline in a calendar year. Only the current outage is visible, so days used is a minimum.",
+                    "value": "A list to check, not proof of failure. Four monitors the feed showed as offline in 2025 were still reported at 99.7% uptime or more that year.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"

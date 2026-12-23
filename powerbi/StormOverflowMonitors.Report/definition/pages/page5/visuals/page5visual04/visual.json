@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gain: spills removed from the adjustment, less the real spills a working monitor would record.",
+                    "value": "Gain: spills removed from the adjustment, less the real spills a working monitor would record, using the average rate for the time it was offline.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"

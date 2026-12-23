@@ -35,17 +35,18 @@ def rank_repairs(sites: pd.DataFrame, restored_uptime: float) -> pd.DataFrame:
     """Order failing monitors by how much each repair lowers Ofwat's spill figure.
 
     A repaired monitor also records real spills it used to miss, so those are taken off the gain.
-    Monitors offline all year have no spill count, so they are given the average for all sites.
-    Overflows that are being closed are left out because they will not be repaired.
+    A site's full-year spills are the ones it recorded, plus the average rate for the time it was
+    offline. Stretching its own rate to a full year would be unsafe: a few wet weeks could look like
+    hundreds of spills. Overflows that are being closed are left out because they will not be repaired.
     """
     closing = sites["downtime_reason"].fillna("").str.startswith("No longer operational")
     failing = sites[(sites["uptime_pct"] < PASS_MARK) & ~closing].copy()
-    yearly_rate = sites["counted_spills"] / (sites["uptime_pct"] / 100).where(sites["uptime_pct"] > 0)
     average_rate = sites["counted_spills"].sum() / (sites["uptime_pct"].sum() / 100)
     regained = (restored_uptime - failing["uptime_pct"]) / 100
+    full_year_spills = failing["counted_spills"].fillna(0) + average_rate * (1 - failing["uptime_pct"] / 100)
 
     failing["spills_removed"] = regained * SPILLS_IF_UNMONITORED
-    failing["spills_revealed"] = regained * yearly_rate[failing.index].fillna(average_rate).clip(upper=SPILLS_IF_UNMONITORED)
+    failing["spills_revealed"] = regained * full_year_spills
     failing["net_gain"] = (failing["spills_removed"] - failing["spills_revealed"]) / len(sites)
     failing = failing.sort_values(["net_gain", "site_id"], ascending=[False, True]).reset_index(drop=True)
     failing["repair_rank"] = failing.index + 1

@@ -237,7 +237,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Already failed'"
+                        "Value": "'Over 36.5 days'"
                       }
                     }
                   }
@@ -278,7 +278,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Can still pass'"
+                        "Value": "'Under 36.5 days'"
                       }
                     }
                   }
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where the offline monitors are'"
+                  "Value": "'Where they are'"
                 }
               }
             }

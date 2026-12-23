@@ -20,17 +20,18 @@ Most of the gap is at monitors on the sewer network. They are a third of sites b
 | Repairs | Overflows passing | Rating | Reported spills per overflow |
 |---|---|---|---|
 | None | 92.0% | Red | 15.71 |
-| 20 | 93.2% | Red | 14.83 |
-| **46** | **95.0%** | **Amber** | **14.17** |
-| 83 | 97.6% | Green | 13.63 |
+| 20 | 93.2% | Red | 14.79 |
+| **46** | **95.0%** | **Amber** | **14.04** |
+| 83 | 97.6% | Green | 13.44 |
 
-1. **Repair in ranked order.** The list puts the biggest improvement first. 34 of the first 46 are on the sewer network.
+1. **Repair in ranked order.** The list puts the biggest improvement first. 33 of the first 46 are on the sewer network.
 2. **Investigate power first.** It is the reason given for 35% of failing monitors, against 3% at other companies.
 3. **Watch for repeat failures.** A monitor that failed one year was far more likely to fail the next.
-4. **Act within 36 days.** After 36.5 days offline, a monitor can no longer pass that year. On 23 December 2026, 44 were offline and 16 had already passed that point.
+4. **Look for shared faults.** Three monitors in North Northamptonshire (East Road, Oundle New Road and Oundle St Osyths Lane) had exactly the same uptime in 2025, 6.67%, and the same data fault. One fix may restore all three.
+5. **Check the live feed against site records.** On 23 December 2026 it showed 44 monitors as offline, 16 of them for more than 36.5 days this year. That is not proof of failure: four monitors it showed as offline in 2025 were still reported at 99.7% uptime or more.
 
 ## What we don't know
 
 - Repair costs. A cheaper repair lower down the list could be better value.
 - Whether power is the true cause. Companies choose the reasons themselves, and Anglian did not record any power failures before 2025, so part of this may be a change in recording.
-- How many of the 2025 faults have already been fixed. Most were marked as resolved, so the live list should be checked first.
+- How many of the 2025 faults have already been fixed. Most were marked as resolved, so check each site's current state before sending a crew.

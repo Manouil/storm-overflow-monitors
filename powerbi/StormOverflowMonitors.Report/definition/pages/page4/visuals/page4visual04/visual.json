@@ -23,11 +23,11 @@
                       "Entity": "Key measures"
                     }
                   },
-                  "Property": "Already failed this year"
+                  "Property": "Offline over 36.5 days"
                 }
               },
-              "queryRef": "Key measures.Already failed this year",
-              "nativeQueryRef": "Already failed this year"
+              "queryRef": "Key measures.Offline over 36.5 days",
+              "nativeQueryRef": "Offline over 36.5 days"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Already failed'"
+                  "Value": "'Over 36.5 days'"
                 }
               }
             }

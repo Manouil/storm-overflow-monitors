@@ -71,7 +71,7 @@
               },
               "queryRef": "Offline now.Days offline this year",
               "nativeQueryRef": "Days offline this year",
-              "displayName": "Days used"
+              "displayName": "Days this year"
             },
             {
               "field": {
@@ -95,11 +95,12 @@
                       "Entity": "Offline now"
                     }
                   },
-                  "Property": "State"
+                  "Property": "Uptime 2025 %"
                 }
               },
-              "queryRef": "Offline now.State",
-              "nativeQueryRef": "State"
+              "queryRef": "Offline now.Uptime 2025 %",
+              "nativeQueryRef": "Uptime 2025 %",
+              "displayName": "Uptime 2025"
             }
           ]
         }
@@ -151,7 +152,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Offline monitors, most urgent first'"
+                  "Value": "'Monitors to check first (days left before 36.5)'"
                 }
               }
             }

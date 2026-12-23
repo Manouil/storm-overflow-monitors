@@ -42,7 +42,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Two companies gave 2023 uptime as 0 to 1. It was converted to 0 to 100.",
+                    "value": "Two companies, and part of a third, gave 2023 uptime as 0 to 1. It was converted to 0 to 100.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"
@@ -86,7 +86,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The live feed is a snapshot of one moment. It is not checked by the regulator.",
+                    "value": "The live feed can show a monitor as offline when the annual return says it was working. It is only used as a list to check.",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1F2933"

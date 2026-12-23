@@ -13,6 +13,7 @@ WITH typed AS (
     SELECT
         year,
         waterCompanyName                                    AS company,
+        sourceDB                                            AS source_file,
         UID                                                 AS source_id,
         UIDPre2024                                          AS id_before_2024,
         siteNameWASC                                        AS site_name,
@@ -35,8 +36,9 @@ WITH typed AS (
     FROM silver_returns_raw
 ),
 scaled AS (
-    -- Two companies reported 2023 uptime as 0-1 instead of 0-100.
-    SELECT *, MAX(reported_uptime) OVER (PARTITION BY company, year) <= 1 AS is_fraction
+    -- Some 2023 uptimes are 0-1 instead of 0-100. Welsh Water's rows come from more than one source
+    -- file and only one of them uses 0-1, so the scale is worked out per company and source file.
+    SELECT *, MAX(reported_uptime) OVER (PARTITION BY company, year, source_file) <= 1 AS is_fraction
     FROM typed
 )
 SELECT
@@ -59,7 +61,7 @@ WITH link AS (
     WHERE company = 'Anglian Water' AND year = 2024
 )
 SELECT
-    s.* EXCLUDE (source_id, id_before_2024, reported_install_year),
+    s.* EXCLUDE (source_id, id_before_2024, reported_install_year, source_file),
     COALESCE(old.site_id, s.source_id)                      AS site_id,
     COALESCE(same.reported_install_year,
              CASE WHEN s.year = 2025 THEN s.reported_install_year - 1 ELSE s.reported_install_year END) AS install_year

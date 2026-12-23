@@ -43,10 +43,17 @@ def test_worst_monitor_is_ranked_first_and_passing_ones_are_left_out():
 
 
 def test_gain_is_reduced_by_real_spills_the_monitor_would_now_record():
-    # 50% uptime and 10 spills means about 20 a year, so half a year regained reveals 10.
-    ranked = measures.rank_repairs(make_sites([50, 100], spills=[10, 0]), restored_uptime=100)
+    # Average rate: 15 spills in 1.5 monitored years = 10 a year.
+    # Full year for S0: 15 recorded + 10 x half a year = 20. Half a year regained reveals 10.
+    ranked = measures.rank_repairs(make_sites([50, 100], spills=[15, 0]), restored_uptime=100)
     assert ranked["spills_removed"].iloc[0] == pytest.approx(50)
     assert ranked["spills_revealed"].iloc[0] == pytest.approx(10)
+
+
+def test_a_few_wet_weeks_do_not_push_a_mostly_offline_monitor_down_the_list():
+    # S0 worked for 7% of the year and caught 11 spills. It must still rank above a monitor at 60%.
+    sites = make_sites([7, 60] + [100] * 50, spills=[11, 2] + [10] * 50)
+    assert measures.rank_repairs(sites, restored_uptime=100)["site_id"].tolist() == ["S0", "S1"]
 
 
 def test_monitor_offline_all_year_is_ranked_but_a_closing_overflow_is_not():

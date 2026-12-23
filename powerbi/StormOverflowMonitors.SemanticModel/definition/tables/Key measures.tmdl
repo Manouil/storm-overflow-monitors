@@ -271,17 +271,17 @@ table 'Key measures'
 		displayFolder: 6 Live
 		lineageTag: e8e8faa9-530e-545d-9f50-09e720dc2ed1
 
-	/// Offline for more than 36.5 days this year in the current outage alone.
-	measure 'Already failed this year' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Already failed") + 0
+	/// Shown as offline for more than 36.5 days this year in the current outage.
+	measure 'Offline over 36.5 days' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Over 36.5 days") + 0
 		formatString: #,0
 		displayFolder: 6 Live
-		lineageTag: d3215620-b69a-5c8d-a4a0-278a42f08487
+		lineageTag: 4c51c743-763d-576a-97c8-ee49d8a11f3f
 
-	/// Offline, but still inside the 36.5 day allowance as far as we can see.
-	measure 'Can still pass this year' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Can still pass") + 0
+	/// Shown as offline for less than 36.5 days this year in the current outage.
+	measure 'Offline under 36.5 days' = CALCULATE(COUNTROWS('Offline now'), 'Offline now'[State] = "Under 36.5 days") + 0
 		formatString: #,0
 		displayFolder: 6 Live
-		lineageTag: 4914ca90-835c-51fa-8905-9492473a3886
+		lineageTag: c117986d-0c57-517a-b629-1207f4f0efdb
 
 	/// When the live feed was saved.
 	measure 'Snapshot date' = FORMAT(MAX('Offline now'[Snapshot]), "d mmm yyyy")

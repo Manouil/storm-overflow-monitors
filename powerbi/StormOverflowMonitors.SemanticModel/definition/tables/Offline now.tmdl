@@ -57,12 +57,19 @@ table 'Offline now'
 		summarizeBy: none
 		sourceColumn: priority
 
+	column 'Uptime 2025 %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 187d11c7-6bcf-5c7f-adfd-61a804449c12
+		summarizeBy: none
+		sourceColumn: uptime_2025
+
 	partition 'Offline now' = m
 		mode: import
 		source =
 				let
 				    Source = LoadCsv("fact_offline_now.csv"),
-				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"status_start", type datetime}, {"snapshot_time", type datetime}, {"days_offline", type number}, {"days_offline_this_year", type number}, {"days_left", type number}, {"state", type text}, {"priority", Int64.Type}}, "en-GB")
+				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"status_start", type datetime}, {"snapshot_time", type datetime}, {"days_offline", type number}, {"days_offline_this_year", type number}, {"days_left", type number}, {"state", type text}, {"priority", Int64.Type}, {"uptime_2025", type number}}, "en-GB")
 				in
 				    Typed
 

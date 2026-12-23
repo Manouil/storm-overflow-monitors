@@ -9,10 +9,12 @@ Every measure also has a description inside the Power BI model.
 | Reported spills per overflow | Spills recorded per overflow + downtime adjustment | Ofwat |
 | Share passing 90% | Overflows with uptime of 90% or more / overflows with spill data, rounded to one decimal | Environment Agency, from 2026 |
 | Rating | Red below 95%, amber from 95% to 97.5%, green above 97.5% | Environment Agency, from 2026 |
-| Days left | 36.5 - days offline this calendar year in the current outage | This project, from the 90% rule |
+| Days left | 36.5 - days shown as offline this calendar year in the current outage | This project, from the 90% rule |
 | Net gain | (Spills removed - spills revealed) / all overflows | This project |
 
-**Spills removed** is the uptime regained x 100. **Spills revealed** is the uptime regained x the site's own yearly spill rate, because a working monitor records real spills. A monitor offline all year has no rate, so it is given the average for all sites.
+**Spills removed** is the uptime regained x 100. **Spills revealed** is the uptime regained x the site's expected spills in a full year, because a working monitor records real spills. Expected spills are the ones the site recorded, plus the average rate for the time it was offline.
+
+An earlier version stretched each site's own rate to a full year. That failed for monitors that barely worked: 11 spills in 24 days became 165 a year at a site that normally has about 10. Two sites have a slightly negative gain, because they really do spill about 100 times a year.
 
 Repairs are assumed to restore the typical uptime of a passing monitor (the median, 99.99%). Overflows that are being closed are left out of the ranking.
 

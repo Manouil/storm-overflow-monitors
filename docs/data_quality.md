@@ -18,11 +18,25 @@ The 2026 rule divides by overflows with spill data (1,438), so the report shows 
 |---|---|
 | Site IDs changed in 2024 | Linked old and new IDs using the 2024 file, which has both |
 | Two companies gave 2023 uptime as 0 to 1, not 0 to 100 | Converted to 0 to 100 |
+| 122 of Welsh Water's 2023 rows, from one of its source files, also used 0 to 1 | Scale worked out per source file. This raised its 2023 average from 86.3% to 91.3% |
 | Some 2024 uptime values are above 100% | Capped at 100% |
 | 131 Anglian sites have no uptime in 2023 | Left out, never filled in |
 | Install years in the 2025 file are one year later for almost every site | Used the 2024 values |
 | The same reason is spelled with different capitals | Made consistent |
 | The 2022 file has no site IDs, and a third of uptime values are missing | Not used |
+
+## The live feed and the annual return disagree
+
+Four monitors were shown as offline in the live feed for all or part of late 2025, but the annual return gives them almost full uptime.
+
+| Site | Offline in the feed since | 2025 uptime in the return |
+|---|---|---|
+| Kings Lynn STW | 19 Feb 2024 | 100.0% |
+| Blakesley TPS | 25 Nov 2024 | 99.7% |
+| Waterbeach STW | 14 Nov 2025 | 99.97% |
+| Swardeston, The Common TPS | 9 Dec 2025 | 99.97% |
+
+The reason is not known. The feed may lose contact with a monitor that is still recording. So the live page is a list to check, and the report never says a monitor in it has failed.
 
 ## Things to keep in mind
 

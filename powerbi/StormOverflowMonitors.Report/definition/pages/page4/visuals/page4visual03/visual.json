@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monitors offline'"
+                  "Value": "'Shown as offline'"
                 }
               }
             }

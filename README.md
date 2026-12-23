@@ -49,7 +49,7 @@ To see the report, open `powerbi/StormOverflowMonitors.pbip` in Power BI Desktop
 
 - Repairs are assumed to bring a monitor back to normal uptime for a full year.
 - Reasons for downtime are reported by the companies, who may not use the categories in the same way. Anglian recorded no power failures before 2025.
-- The live feed shows only the current outage and is not checked by the regulator.
+- The live feed is only used as a list to check. Four monitors it showed as offline in 2025 were reported at 99.7% uptime or more that year.
 - The 2025 rating applies the 2026 rule to 2025 data, to show where things stood. It is not an official rating.
 
 ## Sources
