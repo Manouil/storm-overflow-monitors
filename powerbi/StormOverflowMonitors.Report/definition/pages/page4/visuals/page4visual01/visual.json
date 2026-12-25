@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "82 of the 119 monitors that failed had passed the year before. To pass, a monitor must be offline for less than 36.5 days in the year. The typical failing one was offline for 113.",
+                    "value": "82 of the 119 monitors that failed had passed the year before. The limit is 36.5 days offline in the year, and the typical failing one had 113.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"

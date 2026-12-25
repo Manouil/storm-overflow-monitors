@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "page4visual07",
   "position": {
-    "x": 800,
-    "y": 228,
+    "x": 24,
+    "y": 556,
     "z": 7000,
-    "width": 456,
-    "height": 200,
+    "width": 816,
+    "height": 140,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {

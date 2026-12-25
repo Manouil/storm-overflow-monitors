@@ -252,6 +252,13 @@ table 'Key measures'
 		displayFolder: 6 Open faults
 		lineageTag: bd60954b-7f35-5528-a070-d075da7faba4
 
+	/// Whether the company had marked the fault as resolved in its return.
+	measure Fault =
+			VAR state = SELECTEDVALUE('Repair'[Status])
+			RETURN IF(NOT ISBLANK(state), IF(state = "Still open", "Open", "Resolved"))
+		displayFolder: 6 Open faults
+		lineageTag: 9498d0ab-3f94-519a-bd06-7dacf8d02885
+
 	/// Days offline in 2025, worked out from uptime.
 	measure 'Days offline' = SUMX('Repair', 365 * (1 - 'Repair'[Uptime 2025 %] / 100))
 		formatString: #,0

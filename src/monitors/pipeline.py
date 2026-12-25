@@ -67,9 +67,9 @@ def spill_figure(sites: pd.DataFrame) -> pd.DataFrame:
     average = sites["uptime_pct"].mean()
     added, paid = measures.unmonitored_adjustment(sites["uptime_pct"]), measures.adjustment_in_payment(average)
     return pd.DataFrame([
-        ("Recorded by monitors", 1, sites["counted_spills"].sum() / len(sites)),
-        ("Added for downtime, no effect on payment", 2, added - paid),
-        ("Added for downtime, lowers payment", 3, paid),
+        ("Recorded spills", 1, sites["counted_spills"].sum() / len(sites)),
+        ("Downtime, no penalty", 2, added - paid),
+        ("Downtime, penalised", 3, paid),
     ], columns=["component", "sort_order", "spills_per_overflow"])
 
 
@@ -79,7 +79,7 @@ def run_checks(db: duckdb.DuckDBPyConnection, sites: pd.DataFrame) -> pd.DataFra
         return db.execute("SELECT value FROM silver_performance_report WHERE line = ? AND attribute LIKE ?", [line, attribute]).fetchall()[0][0]
 
     uptime, spills = sites["uptime_pct"], sites["counted_spills"]
-    report, agency = "Anglian report, line ", "Environment Agency report, 2025"
+    report, agency = "Anglian report, line ", "Environment Agency, 2025"
     rows = [  # measure, ours, published, largest difference allowed, decimals shown, source
         ("Storm overflows", len(sites), published("3E.10"), 0, 0, report + "3E.10"),
         ("Average uptime (%)", uptime.mean(), 100 * published("3E.11"), 0.05, 1, report + "3E.11"),

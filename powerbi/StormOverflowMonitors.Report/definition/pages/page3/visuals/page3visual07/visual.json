@@ -90,18 +90,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Repair"
+                      "Entity": "Key measures"
                     }
                   },
-                  "Property": "Status"
+                  "Property": "Fault"
                 }
               },
-              "queryRef": "Repair.Status",
-              "nativeQueryRef": "Status",
-              "displayName": "Reported status"
+              "queryRef": "Key measures.Fault",
+              "nativeQueryRef": "Fault"
             }
           ]
         }

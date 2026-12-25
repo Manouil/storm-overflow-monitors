@@ -88,11 +88,12 @@ JOIN fact_site_year before ON before.site_id = now.site_id AND before.year = now
 GROUP BY ALL
 ORDER BY ALL;
 
--- One row per monitored overflow for the map.
+-- One row per monitored overflow for the map. Power BI draws the states in alphabetical order, so these
+-- names put the open faults on top.
 CREATE OR REPLACE TABLE fact_map AS
 SELECT
     s.site_id, s.site_name, s.latitude, s.longitude,
-    CASE f.status WHEN 'Passed' THEN 'Passed' WHEN 'Still open' THEN 'Failed, still open' ELSE 'Failed, resolved or closing' END AS state
+    CASE f.status WHEN 'Passed' THEN 'At 90% or more' WHEN 'Still open' THEN 'Below 90%, still open' ELSE 'Below 90%, resolved or closing' END AS state
 FROM dim_site s
 JOIN fact_site_year f ON f.site_id = s.site_id AND f.year = 2025
 WHERE s.latitude IS NOT NULL

@@ -239,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overflows passing, by monitors kept working'"
+                  "Value": "'Overflows passing, by monitors restored'"
                 }
               }
             }

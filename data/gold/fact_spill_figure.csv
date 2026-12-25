@@ -1,4 +1,4 @@
 component,sort_order,spills_per_overflow
-Recorded by monitors,1,12.0124826629681
-"Added for downtime, no effect on payment",2,2.9999999999999947
-"Added for downtime, lowers payment",3,0.6990360610263338
+Recorded spills,1,12.0124826629681
+"Downtime, no penalty",2,2.9999999999999947
+"Downtime, penalised",3,0.6990360610263338

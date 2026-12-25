@@ -5,8 +5,8 @@
     "x": 24,
     "y": 228,
     "z": 6000,
-    "width": 760,
-    "height": 468,
+    "width": 816,
+    "height": 316,
     "tabOrder": 6000
   },
   "visual": {
@@ -136,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faults still open when the 2025 return was sent'"
+                  "Value": "'Faults still open when the 2025 return was sent, longest offline first'"
                 }
               }
             }

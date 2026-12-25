@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Of all 119, passed the year before'"
+                  "Value": "'Of 119, passed the year before'"
                 }
               }
             }

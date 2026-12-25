@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reported spills per overflow'"
+                  "Value": "'Spills per overflow'"
                 }
               }
             }

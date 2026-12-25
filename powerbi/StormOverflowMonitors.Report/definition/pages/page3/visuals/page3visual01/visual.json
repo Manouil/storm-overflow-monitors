@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Longest offline first. Ofwat's payment gains most from the first 12. After that, it is the Environment Agency measure that improves. Assumes each had worked normally all year. Not an official result.",
+                    "value": "Longest offline first, assuming each had worked normally all year. Ofwat's payment gains most from the first 12. Not an official result.",
                     "textStyle": {
                       "fontSize": "12pt",
                       "color": "#52606D"
