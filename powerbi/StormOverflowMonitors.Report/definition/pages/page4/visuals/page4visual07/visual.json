@@ -3,10 +3,10 @@
   "name": "page4visual07",
   "position": {
     "x": 24,
-    "y": 556,
+    "y": 520,
     "z": 7000,
     "width": 816,
-    "height": 140,
+    "height": 176,
     "tabOrder": 7000
   },
   "visual": {
@@ -122,7 +122,21 @@
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"

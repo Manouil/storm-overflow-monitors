@@ -196,7 +196,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'At 90% or more'"
+                        "Value": "'90% or more'"
                       }
                     }
                   }
@@ -237,7 +237,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Below 90%, resolved or closing'"
+                        "Value": "'Resolved or closing'"
                       }
                     }
                   }
@@ -278,7 +278,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'Below 90%, still open'"
+                        "Value": "'Still open'"
                       }
                     }
                   }
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where they are'"
+                  "Value": "'Where they are, by 2025 result'"
                 }
               }
             }
