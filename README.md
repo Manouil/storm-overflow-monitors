@@ -4,6 +4,10 @@ Anglian Water reported **15.71 spills per storm overflow** for 2025-26, the lowe
 
 This project uses public data to trace that downtime to individual monitors, and to work out what fixing it would change for each regulator.
 
+**[Read the report (PDF, 5 pages)](docs/report.pdf)** or the [memo](docs/memo.md).
+
+[![First page of the report: offline monitors added 3.70 of Anglian Water's 15.71 spills per overflow](docs/report.png)](docs/report.pdf)
+
 ## What it found
 
 - **The gap is on the sewer network.** Those monitors are 32% of sites but had 68% of the downtime in 2025. They were offline 7.7% of the time, up from 4.5% in 2024. At other companies it fell from 5.5% to 3.6%.
@@ -27,7 +31,7 @@ public data  ->  data/raw  ->  silver tables  ->  gold star schema  ->  Power BI
 | `sql` | Cleaning (silver) and star schema (gold), run with DuckDB |
 | `powerbi` | Power BI project, saved as text so changes can be reviewed |
 | `tests` | The regulators' rules, the cleaning steps, and the figures quoted here |
-| `docs` | [Memo](docs/memo.md), [measure definitions](docs/measures.md), [data quality](docs/data_quality.md) |
+| `docs` | [Report](docs/report.pdf), [memo](docs/memo.md), [measure definitions](docs/measures.md), [data quality](docs/data_quality.md) |
 
 The pipeline recalculates seven published figures from site records. If any of them is too far out, it stops and exports nothing.
 
@@ -45,7 +49,7 @@ pytest
 
 On Mac or Linux, activate with `source .venv/bin/activate`. GitHub runs the tests that work from the tables in `data/gold`. The ones that check the cleaning need the raw files, so they only run after a download.
 
-To see the report, open `powerbi/StormOverflowMonitors.pbip` in Power BI Desktop and click Refresh. It reads the tables in `data/gold` from this repository. To use your own run instead, set the `DataFolder` parameter to your local `data\gold\` folder.
+To use the report itself, open `powerbi/StormOverflowMonitors.pbip` in Power BI Desktop and click Refresh. It reads the tables in `data/gold` from this repository. To use your own run instead, set the `DataFolder` parameter to your local `data\gold\` folder.
 
 ## Limits
 
